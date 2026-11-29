@@ -4,474 +4,263 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Creative Works — Jacqueline Lee</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system.css">
 <style>
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html, body { width:100%; height:100%; overflow:hidden; }
+  /*
+    Creative Works: one featured project (Face and Flowers), a loose gallery of
+    the rest of the art, and a separate video section. Images stay level; the
+    gallery staggers them on a 12-column grid (per-item --c, --w, --mt) so it
+    feels spread out like a zine. Everything pops in on scroll; any image opens
+    full screen (lightbox.js).
+  */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--charcoal-900); color: var(--ink-inverse); font-family: var(--font-ui); }
+  figure { margin: 0; }
+  img, video { display: block; max-width: 100%; }
 
-:root {
-  --bg: #141414;
-  --ink: #F5F3F0;
-  --muted: #9A9A9A;
-}
+  .cw-wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
 
-body {
-  background: var(--bg);
-  font-family: 'DM Mono', ui-monospace, monospace;
-}
+  /* opening */
+  .cw-head { padding: clamp(120px, 18vh, 180px) 0 clamp(40px, 6vh, 64px); }
+  .cw-head .ds-headline { margin-bottom: 20px; }
+  .cw-jump { position: sticky; top: 56px; z-index: 50; display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 0; background: linear-gradient(var(--charcoal-900) 70%, transparent); }
+  .cw-jump a { font-size: 13px; padding: 8px 14px; border-radius: 999px; color: var(--ink-inverse-soft); text-decoration: none; background: rgba(255,255,255,0.05); transition: background 0.2s, color 0.2s; }
+  .cw-jump a:hover, .cw-jump a.is-active { background: rgba(255,255,255,0.12); color: var(--ink-inverse); }
 
-/* ── RING STAGE ── */
-#bg-stage {
-  position: fixed; inset: 0;
-  perspective: 1100px;
-  display: flex; align-items: center; justify-content: center;
-  z-index: 0;
-  pointer-events: none;
-}
-#bg-ring {
-  position: relative;
-  transform-style: preserve-3d;
-  transform: translateY(-3%) rotateX(-22deg) rotateY(0deg);
-}
-.bg-card {
-  position: absolute;
-  transform-style: preserve-3d;
-  transition: opacity 0.5s ease;
-}
-.bg-face {
-  position: absolute; inset: 0;
-  overflow: hidden;
-  box-shadow: 0 1px 6px rgba(0,0,0,.13);
-}
-.bg-face img { width:100%; height:100%; object-fit:cover; display:block; }
+  /* sections */
+  .cw-section { padding: clamp(72px, 12vh, 128px) 0 0; scroll-margin-top: 110px; }
+  .cw-section-head { display: grid; grid-template-columns: 200px 1fr; gap: 48px; margin-bottom: 48px; }
+  .cw-label { font-size: 13px; color: var(--gray-400); padding-top: 6px; line-height: 1.6; }
+  .cw-title { font-size: clamp(22px, 2.2vw, 28px); font-weight: 400; letter-spacing: -0.01em; margin-bottom: 14px; }
+  .cw-body { font-weight: 300; font-size: 16px; line-height: 1.75; color: var(--ink-inverse-soft); max-width: 60ch; }
+  .cw-body + .cw-body { margin-top: 14px; }
+  .cw-sub { font-size: 14px; color: var(--gray-400); margin: 64px 0 18px; }
+  .cw-cap { font-size: 13px; color: var(--gray-400); margin-top: 10px; }
 
-/* ── FOG ── */
-#fog {
-  position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(
-    ellipse 70% 60% at 50% 50%,
-    rgba(20,20,20,0) 0%,
-    rgba(20,20,20,0.5) 55%,
-    rgba(20,20,20,0.9) 80%,
-    rgba(20,20,20,1) 100%
-  );
-}
+  /* Face and Flowers */
+  .ff-pairs { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 40px); }
+  .ff-pair .imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ff-pair img { width: 100%; height: auto; }
+  .ff-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .ff-mocks { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
+  .ff-mocks .stack { display: grid; gap: 20px; }
+  .ff-book { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .ff-two img, .ff-mocks img, .ff-book img { width: 100%; height: auto; border-radius: 4px; }
 
-/* ── CATEGORY FILTER BAR ── */
-#filter-bar {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 50;
-  display: flex;
-  gap: 4px;
-  background: rgba(43,43,43,0.75);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 100px;
-  padding: 5px;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
-}
+  /* Gallery */
+  .cw-spread { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-flow: row dense; column-gap: clamp(12px, 2vw, 28px); row-gap: clamp(28px, 5vw, 64px); }
+  .cw-item { grid-column: var(--c) / span var(--w); margin-top: var(--mt, 0); }
+  .cw-item img { width: 100%; height: auto; }
 
-.filter-btn {
-  font-family: 'DM Mono', ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 9px 20px;
-  border: none;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  border-radius: 100px;
-  transition: color 0.3s ease, background 0.3s ease;
-  position: relative;
-  z-index: 2;
-}
+  /* Video */
+  .cw-videos { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 32px); }
+  .cw-videos video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #000; border-radius: 4px; }
+  .cw-videos .name { font-size: 15px; color: var(--ink-inverse); margin-top: 12px; }
 
-.filter-btn:hover {
-  color: var(--ink);
-}
+  .cw-end { height: clamp(96px, 16vh, 180px); }
 
-.filter-btn.active {
-  color: var(--ink);
-  background: rgba(255,255,255,0.1);
-}
+  /* pop in on scroll (reveal.js adds .in) */
+  [data-reveal="pop"] { opacity: 0; transform: translateY(40px) scale(0.94); transition: opacity 0.8s cubic-bezier(0.2,0.7,0.2,1), transform 0.8s cubic-bezier(0.2,0.7,0.2,1); }
+  [data-reveal="pop"].in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { [data-reveal="pop"] { opacity: 1; transform: none; transition: none; } }
 
-/* ── COUNT LABEL ── */
-#count-label {
-  position: fixed;
-  top: calc(50% + 48px);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 50;
-  font-family: 'DM Mono', ui-monospace, monospace;
-  font-size: 9px;
-  letter-spacing: 0.2em;
-  color: var(--muted);
-  text-transform: uppercase;
-  opacity: 0;
-  animation: labelFade .6s .2s forwards;
-}
-
-@keyframes labelFade {
-  to { opacity: 1; }
-}
-
-/* ── PAGE TITLE ── */
-#page-title {
-  position: fixed;
-  top: 86px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--ink);
-  opacity: 0;
-  animation: fadeIn .7s .3s forwards;
-}
-
-/* ── HINT ── */
-#ring-hint {
-  position: fixed; bottom: 22px; right: 32px;
-  font-size: 10px; letter-spacing: .1em; color: #ccc;
-  z-index: 10; pointer-events: none;
-  opacity: 0; animation: fadeIn .8s 1.5s ease forwards;
-}
-
-@keyframes fadeIn {
-  from { opacity:0; } to { opacity:1; }
-}
-
-/* ── RING OPEN/WRAP STATES ── */
-#bg-ring.wrapping .bg-card {
-  transition: transform 0.7s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.5s ease;
-}
-#bg-ring.opening .bg-card {
-  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease;
-}
-
-@media (max-width: 640px) {
-  .filter-btn { padding: 8px 14px; font-size: 10px; }
-  #page-title { font-size: 11px; top: 72px; }
-}
+  @media (max-width: 860px) {
+    .cw-section-head { grid-template-columns: 1fr; gap: 12px; }
+    .ff-pairs { grid-template-columns: 1fr; }
+    .ff-book { grid-template-columns: repeat(3, 1fr); }
+    .cw-spread { grid-template-columns: repeat(6, 1fr); }
+    .cw-item { margin-top: 0; }
+    .cw-item:nth-of-type(3n+1) { grid-column: 1 / span 4; }
+    .cw-item:nth-of-type(3n+2) { grid-column: 3 / span 4; }
+    .cw-item:nth-of-type(3n)   { grid-column: 2 / span 5; }
+    .cw-videos { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .ff-two, .ff-mocks { grid-template-columns: 1fr; }
+    .ff-book { grid-template-columns: repeat(2, 1fr); }
+    .cw-item:nth-of-type(3n+1) { grid-column: 1 / span 5; }
+    .cw-item:nth-of-type(3n+2) { grid-column: 2 / span 5; }
+    .cw-item:nth-of-type(3n)   { grid-column: 1 / -1; }
+  }
 </style>
   <link rel="stylesheet" href="nav.css">
 </head>
-<body class="overlay-nav">
+<body>
 
-<div id="page-title">Creative Works</div>
+<main class="cw-wrap">
 
-<div id="bg-stage">
-  <div id="bg-ring"></div>
-</div>
+  <header class="cw-head">
+    <h1 class="ds-headline" data-reveal="fade">Creative Works</h1>
+    <p class="ds-body" data-reveal="fade">Personal and studio work outside of brand and marketing projects. Click any image to see it full size.</p>
+  </header>
 
-<div id="fog"></div>
+  <nav class="cw-jump" aria-label="Sections">
+    <a href="#face-and-flowers">Face and Flowers</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#video">Video works</a>
+  </nav>
 
-<div id="filter-bar">
-  <button class="filter-btn active" data-cat="all">All</button>
-  <button class="filter-btn" data-cat="2d">2D</button>
-  <button class="filter-btn" data-cat="3d">3D</button>
-  <button class="filter-btn" data-cat="digital">Digital</button>
-</div>
+  <!-- FEATURED: FACE AND FLOWERS -->
+  <section class="cw-section" id="face-and-flowers">
+    <div class="cw-section-head" data-reveal="fade">
+      <div class="cw-label">Face and Flowers<br>DES 202 · 2026</div>
+      <div>
+        <h2 class="cw-title">Emotion, through faces and flowers</h2>
+        <p class="cw-body">A series of 100 iterations about presence and absence. In each pair, a flower is built into a human face, so the emotion is physically there. Next to it, the same flower sits alone with its words, so the feeling becomes a symbol instead.</p>
+        <p class="cw-body">The final pairs were laid out as an editorial magazine, with a cover and back, so they read as one story you flip through rather than a set of studies.</p>
+      </div>
+    </div>
 
-<div id="count-label"></div>
+    <div class="ff-pairs" id="ff-pairs"></div>
 
-<div id="ring-hint">drag to rotate</div>
+    <h3 class="cw-sub" data-reveal="fade">100 iterations</h3>
+    <div class="ff-two">
+      <figure data-reveal="pop"><img src="artworks/face-and-flowers/iterations-1.jpg" alt="Collage of the first 50 face and flower iterations" loading="lazy"></figure>
+      <figure data-reveal="pop"><img src="artworks/face-and-flowers/iterations-2.jpg" alt="Collage of the second 50 face and flower iterations" loading="lazy"></figure>
+    </div>
+    <p class="cw-cap">Making 100 versions showed how small changes in expression, composition and symbol shift the emotion. Editing down to the final pairs was part of the work.</p>
 
-<script>
-const DATA_ALL = [
-  { img: "artworks/remote-01.jpg", cat: "2d" },
-  { img: "artworks/remote-02.jpg", cat: "3d" },
-  { img: "artworks/remote-03.png", cat: "digital" },
-  { img: "artworks/remote-04.avif", cat: "2d" },
-  { img: "artworks/remote-05.jpg", cat: "3d" },
-  { img: "artworks/remote-06.png", cat: "digital" },
-  { img: "artworks/remote-07.jpg", cat: "2d" },
-  { img: "artworks/remote-08.jpg", cat: "3d" },
-  { img: "artworks/remote-09.jpg", cat: "digital" },
-  { img: "artworks/remote-10.jpg", cat: "2d" },
-  { img: "artworks/remote-11.jpg", cat: "3d" },
-  { img: "artworks/remote-12.jpg", cat: "digital" },
-  { img: "artworks/remote-13.jpg", cat: "2d" },
-  { img: "artworks/remote-14.jpg", cat: "3d" },
-  { img: "artworks/remote-15.jpg", cat: "digital" },
-  { img: "artworks/remote-16.jpg", cat: "2d" },
-  { img: "artworks/remote-17.jpg", cat: "3d" },
-  { img: "artworks/remote-18.png", cat: "digital" },
-  { img: "artworks/remote-19.jpg", cat: "2d" },
-  { img: "artworks/remote-20.jpg", cat: "3d" },
-  { img: "artworks/remote-21.jpg", cat: "digital" },
-  { img: "artworks/remote-22.jpg", cat: "3d" },
-  { img: "artworks/remote-23.png", cat: "digital" },
-  { img: "artworks/remote-24.jpg", cat: "3d" },
-  { img: "artworks/remote-25.jpg", cat: "digital" },
-  { img: "artworks/remote-26.jpg", cat: "3d" },
-  { img: "artworks/remote-27.jpg", cat: "digital" },
-  { img: "artworks/remote-28.jpg", cat: "3d" },
-  { img: "artworks/remote-29.jpg", cat: "digital" },
-];
-const DATA_2D = [
-  { img: "artworks/remote-01.jpg", cat: "2d" },
-  { img: "artworks/remote-04.avif", cat: "2d" },
-  { img: "artworks/remote-07.jpg", cat: "2d" },
-  { img: "artworks/remote-10.jpg", cat: "2d" },
-  { img: "artworks/remote-13.jpg", cat: "2d" },
-  { img: "artworks/remote-16.jpg", cat: "2d" },
-  { img: "artworks/remote-19.jpg", cat: "2d" },
-];
-const DATA_3D = [
-  { img: "artworks/remote-02.jpg", cat: "3d" },
-  { img: "artworks/remote-05.jpg", cat: "3d" },
-  { img: "artworks/remote-08.jpg", cat: "3d" },
-  { img: "artworks/remote-11.jpg", cat: "3d" },
-  { img: "artworks/remote-14.jpg", cat: "3d" },
-  { img: "artworks/remote-17.jpg", cat: "3d" },
-  { img: "artworks/remote-20.jpg", cat: "3d" },
-  { img: "artworks/remote-22.jpg", cat: "3d" },
-  { img: "artworks/remote-24.jpg", cat: "3d" },
-  { img: "artworks/remote-26.jpg", cat: "3d" },
-  { img: "artworks/remote-28.jpg", cat: "3d" },
-];
-const DATA_DIGITAL = [
-  { img: "artworks/remote-03.png", cat: "digital" },
-  { img: "artworks/remote-06.png", cat: "digital" },
-  { img: "artworks/remote-09.jpg", cat: "digital" },
-  { img: "artworks/remote-12.jpg", cat: "digital" },
-  { img: "artworks/remote-15.jpg", cat: "digital" },
-  { img: "artworks/remote-18.png", cat: "digital" },
-  { img: "artworks/remote-21.jpg", cat: "digital" },
-  { img: "artworks/remote-23.png", cat: "digital" },
-  { img: "artworks/remote-25.jpg", cat: "digital" },
-  { img: "artworks/remote-27.jpg", cat: "digital" },
-  { img: "artworks/remote-29.jpg", cat: "digital" },
-];
+    <h3 class="cw-sub" data-reveal="fade">Magazine</h3>
+    <div class="ff-mocks">
+      <figure data-reveal="pop"><img src="artworks/face-and-flowers/mock-1.jpg" alt="Face and Flowers magazine mockup" loading="lazy"></figure>
+      <div class="stack">
+        <figure data-reveal="pop"><img src="artworks/face-and-flowers/mock-2.jpg" alt="Face and Flowers magazine spreads mockup" loading="lazy"></figure>
+        <figure data-reveal="pop"><img src="artworks/face-and-flowers/mock-3.jpg" alt="Face and Flowers magazine spreads mockup, alternate angle" loading="lazy"></figure>
+      </div>
+    </div>
 
+    <h3 class="cw-sub" data-reveal="fade">Process book</h3>
+    <div class="ff-book">
+      <figure data-reveal="pop"><img src="artworks/face-and-flowers/process-01.jpg" alt="Process book cover" loading="lazy"></figure>
+      <figure data-reveal="pop"><img src="artworks/face-and-flowers/process-02.jpg" alt="Process book statement page" loading="lazy"></figure>
+      <figure data-reveal="pop"><img src="artworks/face-and-flowers/process-04.jpg" alt="Process book iterations page" loading="lazy"></figure>
+      <figure data-reveal="pop"><img src="artworks/face-and-flowers/process-12.jpg" alt="Process book raw images page" loading="lazy"></figure>
+      <figure data-reveal="pop"><img src="artworks/face-and-flowers/process-13.jpg" alt="Process book raw images page" loading="lazy"></figure>
+      <figure data-reveal="pop"><img src="artworks/face-and-flowers/process-15.jpg" alt="Process book reflection page" loading="lazy"></figure>
+    </div>
+  </section>
 
-const DATASETS = {
-  all: DATA_ALL,
-  '2d': DATA_2D,
-  '3d': DATA_3D,
-  digital: DATA_DIGITAL
-};
+  <!-- GALLERY -->
+  <section class="cw-section" id="gallery">
+    <div class="cw-section-head" data-reveal="fade">
+      <div class="cw-label">Gallery</div>
+      <div>
+        <h2 class="cw-title">Drawing, painting, sculpture and pattern</h2>
+      </div>
+    </div>
+    <div class="cw-spread" id="cw-spread"></div>
+  </section>
 
-let CURRENT_CAT = 'all';
-let RING_DATA = DATASETS.all;
+  <!-- VIDEO -->
+  <section class="cw-section" id="video">
+    <div class="cw-section-head" data-reveal="fade">
+      <div class="cw-label">Video works</div>
+      <div>
+        <h2 class="cw-title">Moving image</h2>
+      </div>
+    </div>
+    <div class="cw-videos">
+      <figure data-reveal="pop">
+        <video controls playsinline preload="none" poster="videos/reboot.jpg" src="videos/reboot.mp4"></video>
+        <figcaption class="name">Reboot</figcaption>
+      </figure>
+      <figure data-reveal="pop">
+        <video controls playsinline preload="none" poster="videos/normality-of-human-feelings.jpg" src="videos/normality-of-human-feelings.mp4"></video>
+        <figcaption class="name">Normality of Human Feelings</figcaption>
+      </figure>
+      <figure data-reveal="pop">
+        <video controls playsinline preload="none" poster="videos/flower-touchdesigner.jpg" src="videos/flower-touchdesigner.mp4"></video>
+        <figcaption class="name">Flower <span class="cw-cap" style="margin:0 0 0 8px;">TouchDesigner</span></figcaption>
+      </figure>
+      <figure data-reveal="pop">
+        <video controls playsinline preload="none" poster="videos/ephemeral-currents.jpg" src="videos/ephemeral-currents.mp4"></video>
+        <figcaption class="name">Ephemeral Currents</figcaption>
+      </figure>
+    </div>
+  </section>
 
-let rotY = 0, tgtRotY = 0;
-let tiltX = -22, tgtTiltX = -22;
-let tiltY = 0, tgtTiltY = 0;
-let transY = 0, tgtTransY = 0;
-
-let isDragging = false;
-let dragStartX = 0, dragStartY = 0, dragBaseRotY = 0;
-let lastInteract = Date.now();
-let hintFaded = false;
-let isTransitioning = false;
-
-// ── RING GEOMETRY ──
-function ringRadii() {
-  const vw = window.innerWidth, vh = window.innerHeight;
-  return {
-    rx: Math.max(140, Math.min(vw * 0.44, 520)),
-    rz: Math.max(80, Math.min((vh * 0.42) / Math.cos(22 * Math.PI / 180), 260))
-  };
-}
-
-function cardDims() {
-  const vmin = Math.min(window.innerWidth, window.innerHeight);
-  const w = Math.max(68, Math.min(88, vmin * 0.10));
-  return { w, h: Math.round(w * 0.74) };
-}
-
-// ── BUILD RING ──
-function buildRing(opening = false) {
-  const ring = document.getElementById('bg-ring');
-  ring.innerHTML = '';
-  const n = RING_DATA.length;
-  const { rx, rz } = ringRadii();
-  const { w, h } = cardDims();
-  const step = (2 * Math.PI) / n;
-
-  RING_DATA.forEach((item, i) => {
-    const angle = i * step - Math.PI / 2;
-    const x = rx * Math.cos(angle);
-    const z = rz * Math.sin(angle);
-    const fy = -angle * 180 / Math.PI;
-
-    const card = document.createElement('div');
-    card.className = 'bg-card';
-
-    if (opening) {
-      // Start collapsed at center
-      card.style.cssText = `width:${w}px;height:${h}px;transform:translate3d(${-w/2}px,${-h/2}px,0px) rotateY(${fy}deg) scale(0.1);opacity:0;`;
-
-      // Animate to position
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          card.style.cssText = `width:${w}px;height:${h}px;transform:translate3d(${x - w/2}px,${-h/2}px,${z}px) rotateY(${fy}deg) scale(1);opacity:1;transition:transform 0.9s cubic-bezier(0.2,0.7,0.2,1) ${i * 0.02}s, opacity 0.6s ease ${i * 0.02}s;`;
-        });
-      });
-    } else {
-      card.style.cssText = `width:${w}px;height:${h}px;transform:translate3d(${x - w/2}px,${-h/2}px,${z}px) rotateY(${fy}deg)`;
-    }
-
-    const face = document.createElement('div');
-    face.className = 'bg-face';
-    const img = document.createElement('img');
-    img.src = item.img;
-    img.alt = '';
-    img.draggable = false;
-    img.onerror = function() { this.style.display = 'none'; face.style.background = '#e8e4df'; };
-    face.appendChild(img);
-    card.appendChild(face);
-    ring.appendChild(card);
-  });
-
-  updateCountLabel();
-}
-
-function updateCountLabel() {
-  const label = document.getElementById('count-label');
-  const count = RING_DATA.length;
-  const catText = CURRENT_CAT === 'all' ? 'ALL WORKS' : CURRENT_CAT.toUpperCase();
-  label.textContent = `${count} · ${catText}`;
-}
-
-// ── WRAP THEN OPEN ──
-function wrapAndOpen(newCat) {
-  if (isTransitioning || newCat === CURRENT_CAT) return;
-  isTransitioning = true;
-
-  const ring = document.getElementById('bg-ring');
-  const cards = ring.querySelectorAll('.bg-card');
-  const { w, h } = cardDims();
-
-  // WRAP: collapse all cards toward center with stagger
-  cards.forEach((card, i) => {
-    const currentTransform = card.style.transform;
-    // Extract the rotateY value to preserve rotation during collapse
-    const rotMatch = currentTransform.match(/rotateY\(([-\d.]+)deg\)/);
-    const fy = rotMatch ? rotMatch[1] : 0;
-    card.style.transition = `transform 0.6s cubic-bezier(0.7,0,0.3,1) ${i * 0.015}s, opacity 0.5s ease ${i * 0.015}s`;
-    card.style.transform = `translate3d(${-w/2}px,${-h/2}px,0px) rotateY(${fy}deg) scale(0.1)`;
-    card.style.opacity = '0';
-  });
-
-  // After wrap completes, swap data and open
-  setTimeout(() => {
-    CURRENT_CAT = newCat;
-    RING_DATA = DATASETS[newCat];
-    // Reset rotation to 0 for clean open
-    rotY = 0;
-    tgtRotY = 0;
-    buildRing(true);
-
-    setTimeout(() => {
-      isTransitioning = false;
-    }, 1200);
-  }, 700);
-}
-
-// ── LERP & RENDER ──
-function lerp(a, b, t) { return a + (b - a) * t; }
-
-function render() {
-  const idle = Date.now() - lastInteract > 3000;
-  if (idle && !isDragging && !isTransitioning) tgtRotY += 0.055;
-
-  rotY   = lerp(rotY,   tgtRotY,   0.08);
-  tiltX  = lerp(tiltX,  tgtTiltX,  0.07);
-  tiltY  = lerp(tiltY,  tgtTiltY,  0.07);
-  transY = lerp(transY, tgtTransY, 0.06);
-
-  document.getElementById('bg-ring').style.transform =
-    `translateY(${transY}px) rotateX(${tiltX}deg) rotateY(${rotY + tiltY}deg)`;
-
-  requestAnimationFrame(render);
-}
-
-// ── DRAG ──
-document.addEventListener('mousedown', e => {
-  if (e.target.closest('#filter-bar') || e.target.closest('nav') || e.target.closest('#universal-nav')) return;
-  if (isTransitioning) return;
-  isDragging = true;
-  dragStartX = e.clientX;
-  dragStartY = e.clientY;
-  dragBaseRotY = tgtRotY;
-  lastInteract = Date.now();
-  if (!hintFaded) {
-    hintFaded = true;
-    const hint = document.getElementById('ring-hint');
-    hint.style.transition = 'opacity .5s';
-    hint.style.opacity = '0';
-  }
-});
-
-document.addEventListener('mousemove', e => {
-  if (!isDragging) return;
-  lastInteract = Date.now();
-  const dx = e.clientX - dragStartX;
-  const dy = e.clientY - dragStartY;
-  tgtRotY = dragBaseRotY + dx * 0.35;
-  const nyC = Math.max(-1, Math.min(1, dy / 110));
-  tgtTiltX = -22 + nyC * 24;
-  tgtTiltY = Math.max(-1, Math.min(1, dx / (window.innerWidth * 0.5))) * 10;
-  tgtTransY = nyC * window.innerHeight * 0.14;
-});
-
-document.addEventListener('mouseup', () => {
-  isDragging = false;
-  tgtTiltX = -22; tgtTiltY = 0; tgtTransY = 0;
-});
-document.addEventListener('mouseleave', () => {
-  isDragging = false;
-  tgtTiltX = -22; tgtTiltY = 0; tgtTransY = 0;
-});
-
-// ── TOUCH ──
-let tX = 0, tBaseY = 0;
-document.addEventListener('touchstart', e => {
-  if (e.target.closest('#filter-bar')) return;
-  tX = e.touches[0].clientX;
-  tBaseY = tgtRotY;
-}, { passive: true });
-document.addEventListener('touchmove', e => {
-  if (e.target.closest('#filter-bar')) return;
-  tgtRotY = tBaseY + (e.touches[0].clientX - tX) * 0.38;
-  lastInteract = Date.now();
-}, { passive: true });
-
-// ── FILTER BUTTONS ──
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const cat = btn.dataset.cat;
-    if (cat === CURRENT_CAT || isTransitioning) return;
-
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    wrapAndOpen(cat);
-  });
-});
-
-// ── RESIZE ──
-window.addEventListener('resize', () => {
-  if (!isTransitioning) buildRing(false);
-});
-
-// ── INIT ──
-// Initial page load: use opening animation for a dramatic entrance
-buildRing(true);
-render();
-</script>
+  <div class="cw-end"></div>
+</main>
 
   <script src="nav.js" defer></script>
+  <script src="lightbox.js" defer></script>
+  <script>
+  // Face and Flowers pairs: face (emotion in the body) + flower (emotion as symbol)
+  var PAIRS = [
+    ['Envy', 'envy'], ['Strength', 'strength'], ['Aggression', 'aggression'],
+    ['Bitterness', 'bitterness'], ['Mystery', 'mystery'], ['Fleeting', 'fleeting'],
+    ['Hidden emotions', 'hidden'], ['Obsession', 'obsession'], ['Reconciliation', 'reconciliation']
+  ];
+  // Gallery: c = start column, w = width (of 12), mt = vertical nudge
+  var WORKS = [
+    { img: 'artworks/remote-01.jpg',     c: 1,  w: 6, mt: '0px' },
+    { img: 'artworks/patterns/knot-4.jpg', c: 8, w: 4, mt: '120px' },
+    { img: 'artworks/remote-02.jpg',     c: 2,  w: 5, mt: '-20px' },
+    { img: 'artworks/remote-03.png',     c: 8,  w: 3, mt: '60px' },
+    { img: 'artworks/remote-04.avif',    c: 1,  w: 3, mt: '40px' },
+    { img: 'artworks/remote-05.jpg',     c: 5,  w: 6, mt: '0px' },
+    { img: 'artworks/patterns/knot-1.jpg', c: 2, w: 3, mt: '60px' },
+    { img: 'artworks/patterns/knot-2.jpg', c: 6, w: 3, mt: '-30px' },
+    { img: 'artworks/patterns/knot-3.jpg', c: 10, w: 3, mt: '90px' },
+    { img: 'artworks/remote-07.jpg',     c: 1,  w: 4, mt: '40px' },
+    { img: 'artworks/remote-08.jpg',     c: 6,  w: 5, mt: '-20px' },
+    { img: 'artworks/remote-10.jpg',     c: 9,  w: 3, mt: '120px' },
+    { img: 'artworks/remote-11.jpg',     c: 2,  w: 4, mt: '20px' },
+    { img: 'artworks/remote-12.jpg',     c: 7,  w: 5, mt: '-40px' },
+    { img: 'artworks/remote-13.jpg',     c: 4,  w: 3, mt: '60px' },
+    { img: 'artworks/remote-14.jpg',     c: 9,  w: 3, mt: '-20px' },
+    { img: 'artworks/remote-16.jpg',     c: 1,  w: 5, mt: '40px' },
+    { img: 'artworks/remote-17.jpg',     c: 7,  w: 6, mt: '100px' },
+    { img: 'artworks/remote-19.jpg',     c: 3,  w: 3, mt: '-40px' },
+    { img: 'artworks/remote-20.jpg',     c: 8,  w: 4, mt: '40px' },
+    { img: 'artworks/remote-22.jpg',     c: 1,  w: 4, mt: '60px' },
+    { img: 'artworks/remote-24.jpg',     c: 6,  w: 3, mt: '-20px' },
+    { img: 'artworks/remote-26.jpg',     c: 9,  w: 4, mt: '80px' },
+    { img: 'artworks/remote-28.jpg',     c: 3,  w: 6, mt: '40px' }
+  ];
+
+  (function () {
+    var pairs = document.getElementById('ff-pairs');
+    PAIRS.forEach(function (p) {
+      var el = document.createElement('figure');
+      el.className = 'ff-pair';
+      el.setAttribute('data-reveal', 'pop');
+      el.innerHTML = '<div class="imgs"><img loading="lazy"><img loading="lazy"></div><figcaption class="cw-cap"></figcaption>';
+      var imgs = el.querySelectorAll('img');
+      imgs[0].src = 'artworks/face-and-flowers/' + p[1] + '-face.jpg';
+      imgs[0].alt = p[0] + ': face';
+      imgs[1].src = 'artworks/face-and-flowers/' + p[1] + '-flower.jpg';
+      imgs[1].alt = p[0] + ': flower';
+      el.querySelector('figcaption').textContent = p[0];
+      pairs.appendChild(el);
+    });
+
+    var spread = document.getElementById('cw-spread');
+    WORKS.forEach(function (w) {
+      var el = document.createElement('figure');
+      el.className = 'cw-item';
+      el.style.setProperty('--c', w.c);
+      el.style.setProperty('--w', w.w);
+      el.style.setProperty('--mt', w.mt);
+      el.setAttribute('data-reveal', 'pop');
+      el.innerHTML = '<img loading="lazy" alt="Artwork">';
+      el.firstChild.src = w.img;
+      spread.appendChild(el);
+    });
+
+    // highlight the section link you're in
+    var links = Array.prototype.slice.call(document.querySelectorAll('.cw-jump a'));
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('.cw-section').forEach(function (s) { io.observe(s); });
+  })();
+  </script>
+  <script src="reveal.js" defer></script>
+  <script src="i18n-ko.js" defer></script>
+  <script src="i18n.js" defer></script>
 </body>
 </html>

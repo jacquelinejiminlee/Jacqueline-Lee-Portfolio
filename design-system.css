@@ -13,12 +13,13 @@
 }
 
 :root {
-  /* maroon — primary / nav */
-  --maroon-900: #2E1224;
-  --maroon-700: #4B1D38;
-  --maroon-500: #7C3A63;
-  --maroon-300: #B98BA6;
-  --maroon-100: #ECD9E4;
+  /* former maroon accents, now neutral charcoal so pages stay dark and minimal
+     (names kept so existing usages update from here) */
+  --maroon-900: #1A1A1A;
+  --maroon-700: #2E2E2E;
+  --maroon-500: #4A4A4A;
+  --maroon-300: #9A9A9A;
+  --maroon-100: #E4E4E1;
 
   /* charcoal — dark "title page" backgrounds */
   --charcoal-900: #141414;
@@ -32,12 +33,12 @@
   --gray-100: #EFEFED;
   --paper: #FAFAF8;
 
-  /* key accent — a quiet warm clay/sand, not a bright attention color.
-     Variable names kept as --yellow-* so every existing usage (buttons,
-     stat numbers, tags, links) updates from this one place. */
-  --yellow-500: #C89A73;
-  --yellow-300: #DBBFA0;
-  --yellow-100: #EFE3D4;
+  /* key accent — neutral off-white, no warm/pink tint. Project pages get
+     their color from their own brand gradient at the top instead.
+     Variable names kept as --yellow-* so every existing usage updates here. */
+  --yellow-500: #E6E3DF;
+  --yellow-300: #F5F3F0;
+  --yellow-100: #F5F3F0;
 
   --ink: #141414;
   --ink-soft: #4A4A4A;
@@ -295,6 +296,8 @@
 .mesh-blob.sage   { background: radial-gradient(circle, #7A9B6E, transparent 70%); }
 .mesh-blob.gold   { background: radial-gradient(circle, #D4A94E, transparent 70%); }
 .mesh-blob.plum   { background: radial-gradient(circle, #6B3552, transparent 70%); }
+.mesh-blob.green  { background: radial-gradient(circle, #2F9A58, transparent 70%); }
+.mesh-blob.crimson { background: radial-gradient(circle, #9E1E22, transparent 70%); }
 
 /* neutral washes — desaturated, for the quiet Doity-style page-wide glow.
    Reach for these instead of the saturated hues above for anything that

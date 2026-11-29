@@ -50,6 +50,29 @@
     .sp-callout-grid { grid-template-columns: 1fr; }
     .sp-palette { grid-template-columns: repeat(3, 1fr); }
   }
+/* research: standard vs easy mode diagram and benchmark */
+.sp-modes { display: flex; gap: 40px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+.sp-modes figure { margin: 0; width: 200px; text-align: center; }
+.sp-phone { width: 180px; height: 330px; margin: 0 auto; border-radius: 26px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); padding: 16px 14px; box-sizing: border-box; }
+.sp-phone-bar { width: 50px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.2); margin: 0 auto 18px; }
+.sp-std { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.sp-std i { height: 26px; border-radius: 5px; background: rgba(255,255,255,0.12); }
+.sp-lines { margin-top: 18px; display: grid; gap: 8px; }
+.sp-lines i { height: 7px; border-radius: 3px; background: rgba(255,255,255,0.1); }
+.sp-lines i:nth-child(2n) { width: 70%; }
+.sp-easy { display: grid; gap: 10px; }
+.sp-easy span { display: block; padding: 16px 8px; border-radius: 10px; background: rgba(255,255,255,0.12); color: var(--ink-inverse); font-size: 15px; font-weight: 500; }
+.sp-modes figcaption { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--ink-inverse-soft); }
+.sp-modes figcaption b { display: block; color: var(--ink-inverse); font-weight: 500; }
+.sp-diagram-note { text-align: center; margin-top: 10px; font-size: 12px; color: var(--gray-400); }
+.sp-bench { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
+.sp-bench > div { padding: 22px 20px; border-radius: 8px; background: rgba(255,255,255,0.04); }
+.sp-bench b { display: block; font-size: 15px; font-weight: 500; color: var(--ink-inverse); }
+.sp-bench span { display: block; font-size: 12px; color: var(--gray-400); margin: 4px 0 10px; }
+.sp-bench p { font-size: 14px; font-weight: 300; line-height: 1.6; color: var(--ink-inverse-soft); }
+.sp-bench a { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--ink-inverse-soft); text-decoration: none; }
+.sp-bench a:hover { color: var(--ink-inverse); }
+@media (max-width: 860px) { .sp-bench { grid-template-columns: 1fr; } }
 </style>
   <link rel="stylesheet" href="nav.css">
 </head>
@@ -65,9 +88,9 @@
     <div class="cs-hero">
       <div>
         <a href="projects.html" class="cs-back">← Projects</a>
-        <div class="cs-eyebrow">Brand Identity · Product Design · 2025</div>
+        <div class="cs-eyebrow">Brand Identity · Product Design · Class Project</div>
         <h1 class="cs-h1">Spendly.</h1>
-        <p class="cs-desc">A banking app for the next generation — where splitting the check, tracking every item, and budgeting with friends actually feels good.</p>
+        <p class="cs-desc">A banking app concept for splitting bills, tracking purchases item by item, and budgeting with friends.</p>
         <a href="https://stone-carrot-97216671.figma.site/" target="_blank" rel="noopener" class="cs-visit btn btn-ghost">
           View full app design
           <svg viewBox="0 0 20 20" fill="none"><path d="M8 5H5a1 1 0 00-1 1v9a1 1 0 001 1h9a1 1 0 001-1v-3M12 4h4v4M8 12l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -75,7 +98,7 @@
 
         <div class="cs-meta">
           <div><div class="cs-meta-label">Role</div><div class="cs-meta-value">Brand &amp; Product Designer</div></div>
-          <div><div class="cs-meta-label">Scope</div><div class="cs-meta-value">Strategy, Identity, UI/UX</div></div>
+          <div><div class="cs-meta-label">Context</div><div class="cs-meta-value">Design class project, 1 week</div></div>
           <div><div class="cs-meta-label">Deliverables</div><div class="cs-meta-value">App prototype, brand system, social campaign</div></div>
           <div><div class="cs-meta-label">Tools</div><div class="cs-meta-value">Figma, Illustrator, After Effects</div></div>
         </div>
@@ -93,9 +116,9 @@
     <div class="cs-section-head">
       <div class="cs-section-num">Overview</div>
       <div>
-        <h2 class="cs-section-title">Banking, but built for the way we actually spend</h2>
-        <p class="cs-section-body">Spendly is a self-initiated banking concept aimed at college students and the broader 18–35 audience. The premise is simple: the apps we use to manage our money were built for a generation of users who paid for things alone. They don't fit the way our generation actually spends — splitting dinner four ways, tracking $4 coffees, comparing budgets with friends.</p>
-        <p class="cs-section-body">The project covers the full arc — identifying the problem, defining the audience, designing the brand identity, prototyping the core flows, and building out a social campaign that brings the brand to life.</p>
+        <h2 class="cs-section-title">A banking app for how students spend</h2>
+        <p class="cs-section-body">Spendly is a one-week concept project for a design class, where the brief was to prototype anything. The idea came from personal experience: splitting bills with friends. The result is a banking app concept for college students and 18–35 year olds, who often split meals, track small purchases and compare budgets with friends, while most banking apps are built around one person paying alone.</p>
+        <p class="cs-section-body">As a fast, imagined project, it moved from problem to audience, brand identity, core app flows and a social campaign within the week.</p>
       </div>
     </div>
   </section>
@@ -104,41 +127,91 @@
     <div class="cs-section-head">
       <div class="cs-section-num">The Problem</div>
       <div>
-        <h2 class="cs-section-title">Splitting the check is a hassle. So is figuring out where your money went.</h2>
-        <p class="cs-section-body">Picture a group of college students out for dinner. The bill comes — and most restaurants only let you split it two ways. So one friend pays the whole thing, and now everyone's squinting at a paper receipt trying to remember who ordered the salmon and who got the side of fries.</p>
-        <p class="cs-section-body">Then on the other side: most banking apps only show you the merchant and the total. $87.43 at Trader Joe's. But what was actually in the bag? <b>You don't know unless you kept the receipt.</b></p>
+        <h2 class="cs-section-title">Splitting bills and tracking purchases</h2>
+        <p class="cs-section-body">When a group eats out, many restaurants only split the bill two ways, so one person usually pays and everyone works out their share from the paper receipt.</p>
+        <p class="cs-section-body">Most banking apps also show only the merchant and the total, such as $87.43 at Trader Joe&#39;s, not what was bought.</p>
+        <p class="cs-section-body">Beyond that, most banking apps are built for people already used to managing money. Crowded menus and financial terms make them complicated and dull for young people handling their own accounts for the first time.</p>
       </div>
     </div>
     <div class="sp-callout-grid">
-      <div class="sp-callout"><div class="sp-callout-num">01</div><div class="sp-callout-text">Receipts only show totals — never the items you actually bought.</div></div>
-      <div class="sp-callout"><div class="sp-callout-num">02</div><div class="sp-callout-text">Paper receipts pile up, get lost, fade away.</div></div>
-      <div class="sp-callout"><div class="sp-callout-num">03</div><div class="sp-callout-text">Splitting bills evenly never reflects who actually ordered what.</div></div>
-      <div class="sp-callout"><div class="sp-callout-num">04</div><div class="sp-callout-text">Banking apps feel cold and clinical — there's nothing to come back for.</div></div>
+      <div class="sp-callout"><div class="sp-callout-num">01</div><div class="sp-callout-text">Bank statements show totals, not items.</div></div>
+      <div class="sp-callout"><div class="sp-callout-num">02</div><div class="sp-callout-text">Paper receipts get lost or fade.</div></div>
+      <div class="sp-callout"><div class="sp-callout-num">03</div><div class="sp-callout-text">Even splits don't match who ordered what.</div></div>
+      <div class="sp-callout"><div class="sp-callout-num">04</div><div class="sp-callout-text">Crowded screens and financial terms put new users off.</div></div>
     </div>
   </section>
+
+<section class="cs-section" data-toc="Research">
+  <div class="cs-section-head">
+    <div class="cs-section-num">Research</div>
+    <div>
+      <h2 class="cs-section-title">Easy modes in Korean banking</h2>
+      <p class="cs-section-body">The idea for a simpler banking app came from how Korean banks handle the same problem for older customers. Many banks offer a second, easier version of the same service next to the standard one, both in their apps and at their ATMs.</p>
+    </div>
+  </div>
+
+  <div class="sp-modes" data-reveal="fade">
+    <figure>
+      <div class="sp-phone">
+        <div class="sp-phone-bar"></div>
+        <div class="sp-std"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sp-lines"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <figcaption><b>Standard mode</b>Many menus, small text, financial terms.</figcaption>
+    </figure>
+    <figure>
+      <div class="sp-phone">
+        <div class="sp-phone-bar"></div>
+        <div class="sp-easy"><span>Send money</span><span>Check balance</span><span>Deposit</span><span>Withdraw</span></div>
+      </div>
+      <figcaption><b>Easy mode</b>Four main actions, large text, plain words.</figcaption>
+    </figure>
+  </div>
+  <p class="sp-diagram-note">Simplified diagram of the two layouts.</p>
+
+  <div class="sp-bench" data-reveal="fade">
+    <div><b>Shinhan Bank</b><span>Senior ATM, 2021</span><p>Large fonts, plain words like "deposit", "withdraw" and "send money", only four main menus on the first screen, and voice guidance slowed to about 70%. Rolled out to all branches in 2022.</p><a href="https://www.asiae.co.kr/en/article/2021111811351724983" target="_blank" rel="noopener">Source ↗</a></div>
+    <div><b>Daegu Bank</b><span>iM Bank Easy Mode, 2023</span><p>A toggle at the bottom of the main screen switches the app to large fonts and icons, with a minimal menu on one screen.</p><a href="https://www.asiae.co.kr/en/article/2023041110083869370" target="_blank" rel="noopener">Source ↗</a></div>
+    <div><b>Korea Post</b><span>Simple Mode, 2025</span><p>Clearer text and an intuitive layout, following the Financial Services Commission's guidelines for senior-friendly finance apps.</p><a href="https://www.asiae.co.kr/en/article/2025071010503171906" target="_blank" rel="noopener">Source ↗</a></div>
+  </div>
+
+  <div class="cs-section-head" style="margin-top:56px;">
+    <div class="cs-section-num">Insight</div>
+    <div>
+      <h2 class="cs-section-title">The same gap exists for young users</h2>
+      <p class="cs-section-body">Easy modes are built for older customers, but young people managing their own money for the first time run into the same things: crowded screens, unfamiliar terms, and little reason to open the app. Spendly takes the easy-mode approach and adds a social layer to make banking easier and more fun.</p>
+    </div>
+  </div>
+  <div class="sp-callout-grid">
+    <div class="sp-callout"><div class="sp-callout-num">01</div><div class="sp-callout-text">Plain words instead of banking terms.</div></div>
+    <div class="sp-callout"><div class="sp-callout-num">02</div><div class="sp-callout-text">Only the main actions on the home screen: send, groups, cards.</div></div>
+    <div class="sp-callout"><div class="sp-callout-num">03</div><div class="sp-callout-text">Large, clear numbers for balances and budgets.</div></div>
+    <div class="sp-callout"><div class="sp-callout-num">04</div><div class="sp-callout-text">Weekly challenges with friends as a reason to come back.</div></div>
+  </div>
+</section>
 
   <section class="cs-section" data-toc="Solution">
     <div class="cs-section-head">
       <div class="cs-section-num">The Solution</div>
       <div>
-        <h2 class="cs-section-title">Itemized receipts. Item-level splits. Friends in the loop.</h2>
-        <p class="cs-section-body">Spendly's core feature is item-level visibility. Every transaction in the app expands into a virtual receipt that mirrors the paper one — every drink, every appetizer, every grocery item, line by line.</p>
-        <p class="cs-section-body">Once you can see the items, splitting becomes effortless. After one person pays the bill, they can tap individual line items and request the exact amount from any friend connected on the app.</p>
+        <h2 class="cs-section-title">Itemized receipts and item-level splits</h2>
+        <p class="cs-section-body">Spendly's core feature is item-level visibility. Every transaction in the app expands into a virtual receipt that mirrors the paper one: every drink, every appetizer, every grocery item, line by line.</p>
+        <p class="cs-section-body">With items visible, splitting is simple: after one person pays, they tap individual line items and request the exact amount from friends on the app.</p>
       </div>
     </div>
     <div class="sp-highlight">
       <div class="sp-highlight-eyebrow">The pitch in one line</div>
       <div class="sp-highlight-text">One person pays. Everyone splits <em>by the item</em>. The receipt knows who ordered what.</div>
     </div>
-    <p class="cs-section-body" style="margin-top:28px; margin-left: 248px;">Layered on top: budget challenges with friends, a social feed that turns financial habits into something shared rather than isolating, and all your cards consolidated in one place.</p>
+    <p class="cs-section-body" style="margin-top:28px; margin-left: 248px;">To keep banking easy and fun, the home screen shows only the main actions and a weekly challenge with friends, such as a coffee budget with progress and days left, plus all cards in one place.</p>
   </section>
 
-  <section class="cs-section" data-toc="Research">
+  <section class="cs-section" data-toc="Audience">
     <div class="cs-split" data-reveal="fade">
       <div>
-        <div class="cs-section-num" style="margin-bottom: 18px;">04 — Audience</div>
-        <h2 class="cs-section-title">Designed for the generation that splits everything</h2>
-        <p class="cs-section-body">Gen Z and young millennials (18–35) — students, early-career professionals, anyone who lives with roommates, eats out with friends, and feels the friction of every group bill. <b>They've already accepted that banking apps will be ugly. Spendly bets they'd rather it weren't.</b></p>
+        <div class="cs-section-num" style="margin-bottom: 18px;">Audience</div>
+        <h2 class="cs-section-title">Gen Z and young millennials</h2>
+        <p class="cs-section-body">Students and early-career professionals aged 18–35 who live with roommates, eat out with friends and split bills often.</p>
       </div>
       <div class="cs-split-media">
         <img src="spendly/img-02.jpg" alt="Target audience slide" />
@@ -150,8 +223,8 @@
     <div class="cs-section-head">
       <div class="cs-section-num">Brand Identity</div>
       <div>
-        <h2 class="cs-section-title">Loud where banking is quiet. Pixel-bright where banking is beige.</h2>
-        <p class="cs-section-body">The identity leans into the contradiction at the heart of the product — financial software that doesn't take itself too seriously. Type pairs a pixelated display face (OffBit) for personality with a clean grotesque (Dlea Gothic One) for impact and Inter for utility. Acid green and electric purple do the heavy lifting against deep black.</p>
+        <h2 class="cs-section-title">Playful type and bright color</h2>
+        <p class="cs-section-body">The identity is more playful than a typical banking app. Type pairs a pixel display face (OffBit) with a clean grotesque (Dlea Gothic One), with Inter for interface text. Acid green and electric purple sit on a deep black base.</p>
       </div>
     </div>
     <div class="sp-palette">
@@ -172,7 +245,7 @@
     <div class="cs-section-head">
       <div class="cs-section-num">Prototype</div>
       <div>
-        <h2 class="cs-section-title">Every screen, walking the same line: financial, but never sterile.</h2>
+        <h2 class="cs-section-title">App screens</h2>
         <p class="cs-section-body">The home screen leads with a stack of cards, followed by quick send/receive actions and the active budget challenge from your friends. Tapping a transaction opens the full virtual receipt with itemized line entries. Long-press an item to request that exact amount from a connected friend.</p>
       </div>
     </div>
@@ -189,8 +262,8 @@
     <div class="cs-section-head">
       <div class="cs-section-num">Campaign</div>
       <div>
-        <h2 class="cs-section-title">Banking is boring. We fixed it.</h2>
-        <p class="cs-section-body">The campaign extends Spendly past the app — a series of Instagram posts, billboards, and lifestyle photography built around three flat lines: <b>See every single item. Split bills, zero drama. Budget with your crew.</b> The visual system stays consistent: high-contrast type, acid green, friends mid-laugh, receipts mid-frame.</p>
+        <h2 class="cs-section-title">Social campaign</h2>
+        <p class="cs-section-body">The campaign extends Spendly beyond the app with Instagram posts, billboards and lifestyle photos built around three lines: <b>See every single item. Split bills, zero drama. Budget with your crew.</b> The visuals stay consistent: high-contrast type, acid green, and friends with receipts.</p>
       </div>
     </div>
     <div class="cs-figure">
@@ -202,30 +275,24 @@
     </div>
   </section>
 
-  <section class="cs-section" data-toc="Reflection">
-    <div class="cs-section-head">
-      <div class="cs-section-num">Reflection</div>
-      <div>
-        <h2 class="cs-section-title">What I'd carry forward</h2>
-        <p class="cs-section-body" style="color:var(--gray-400); font-style:italic;">Placeholder — write in your own voice. E.g.: what you'd validate with real users if you built this further, or what the self-initiated format taught you that a client project wouldn't have.</p>
-      </div>
-    </div>
-  </section>
 
   <div class="cs-footer">
     <a href="projects.html" class="cs-footer-back">← Projects</a>
-    <a href="ic.html" class="cs-footer-next">
-      <span class="cs-footer-next-label">Next Project</span>
-      <span class="cs-footer-next-title">Im'peccable Chicken →</span>
+    <a href="liner.html" class="cs-footer-next">
+      <span class="cs-footer-next-label">Next project</span>
+      <span class="cs-footer-next-title">Liner →</span>
     </a>
   </div>
 
 </div>
 
   <script src="nav.js" defer></script>
+  <script src="lightbox.js" defer></script>
   <script src="ambient.js" defer></script>
   <script src="parallax.js" defer></script>
   <script src="reveal.js" defer></script>
   <script src="case-toc.js" defer></script>
+  <script src="i18n-ko.js" defer></script>
+  <script src="i18n.js" defer></script>
 </body>
 </html>

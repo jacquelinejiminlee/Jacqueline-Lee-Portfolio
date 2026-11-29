@@ -6,33 +6,238 @@
 <title>Liner — Jacqueline Lee</title>
 <link rel="stylesheet" href="design-system.css">
 <link rel="stylesheet" href="case-study.css">
+<style>
+  /* Liner: split by work area. Ads show volume (how much was tested), not polish. */
+  [data-reveal="pop"] { opacity: 0; transform: translateY(32px) scale(0.96); transition: opacity 0.7s cubic-bezier(0.2,0.7,0.2,1), transform 0.7s cubic-bezier(0.2,0.7,0.2,1); }
+  [data-reveal="pop"].in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { [data-reveal="pop"] { opacity: 1; transform: none; transition: none; } }
+
+  .ln-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; margin-top: 8px; }
+  .ln-step { background: var(--charcoal-900); padding: 24px 22px; }
+  .ln-step-num { font-size: 13px; color: var(--gray-400); margin-bottom: 10px; }
+  .ln-step-title { font-size: 15px; font-weight: 500; color: var(--ink-inverse); margin-bottom: 6px; }
+  .ln-step-text { font-size: 14px; font-weight: 300; line-height: 1.6; color: var(--ink-inverse-soft); }
+
+
+  .ln-camps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+  .ln-camp { padding: 26px 24px; border-radius: 8px; background: rgba(255,255,255,0.04); display: flex; flex-direction: column; gap: 14px; }
+  .ln-camp-name { font-size: 17px; font-weight: 500; color: var(--ink-inverse); }
+  .ln-camp-how { font-size: 14px; font-weight: 300; line-height: 1.6; color: var(--ink-inverse-soft); }
+  .ln-camp-made { font-size: 14px; font-weight: 300; line-height: 1.6; color: var(--ink-inverse-soft); padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .ln-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ln-chips span { font-size: 12px; padding: 5px 10px; border-radius: 999px; color: var(--gray-400); border: 1px solid rgba(255,255,255,0.08); text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.25); }
+  .ln-chips span.on { color: var(--ink-inverse); background: rgba(255,255,255,0.08); border-color: transparent; text-decoration: none; }
+
+  /* individual ad frames, one ratio per grid so every row lines up */
+  .ln-ads { display: grid; gap: 10px; margin-top: 24px; }
+  .ln-ads + .ln-ads { margin-top: 10px; }
+  .ln-ads.c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ln-ads.c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ln-ads.c7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .ln-ads.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ln-ads img { width: 100%; height: auto; display: block; border-radius: 4px; }
+
+  .ln-sub { margin-top: 72px; }
+  .ln-lead { margin-top: 12px; max-width: 68ch; }
+  .ln-lead + .ln-lead { margin-top: 12px; }
+
+  .ln-tests.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; }
+  .ln-gap { margin-top: 32px; }
+  .ln-learned { margin: 16px 0 0; padding-left: 18px; max-width: 68ch; font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--ink-inverse-soft); }
+  .ln-learned li + li { margin-top: 6px; }
+
+  /* carousels: tabs by market, one row per design round */
+  .ln-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 16px; }
+  .ln-tabs button { font: inherit; font-size: 13px; color: var(--ink-inverse-soft); background: transparent; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+  .ln-tabs button span { color: var(--gray-400); margin-left: 4px; }
+  .ln-tabs button[aria-selected="true"] { color: var(--ink-inverse); background: rgba(255,255,255,0.1); border-color: transparent; }
+  .ln-car-panel { display: grid; gap: 14px; }
+  .ln-car-panel[hidden] { display: none; }
+  .ln-car { margin-top: 0; }
+  .ln-car img, .ln-thumbs img { aspect-ratio: 9 / 16; object-fit: cover; object-position: top; }
+
+  /* thumbnails: small and many */
+  .ln-thumbs { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
+  .ln-thumbs img { border-radius: 3px; }
+
+  /* product framing table */
+  .ln-frames { margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .ln-frame { display: grid; grid-template-columns: 150px 220px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 14px; line-height: 1.6; }
+  .ln-frame b { font-weight: 500; color: var(--ink-inverse); }
+  .ln-frame span { color: var(--gray-400); font-weight: 300; }
+  .ln-frame p { color: var(--ink-inverse-soft); font-weight: 300; }
+
+  .cs-sub a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.25); }
+  .cs-sub a:hover { color: var(--ink-inverse); }
+  .ln-label { margin-top: 32px; font-size: 13px; color: var(--gray-400); }
+  .ln-label + .ln-ads, .ln-label + .ln-map { margin-top: 12px; }
+  .ln-result { margin-top: 24px; padding-left: 14px; border-left: 2px solid rgba(255,255,255,0.18); }
+
+  /* product / audience / approach strip */
+  .ln-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 16px; padding: 22px 0; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .ln-facts span { display: block; font-size: 12px; color: var(--gray-400); margin-bottom: 6px; }
+  .ln-facts p { font-size: 14px; font-weight: 300; line-height: 1.6; color: var(--ink-inverse-soft); }
+
+  /* message map: pain point to headline */
+  .ln-map { border-radius: 8px; overflow: hidden; background: rgba(255,255,255,0.04); }
+  .ln-map-head, .ln-map-row { display: grid; grid-template-columns: 1fr 240px; gap: 24px; padding: 14px 20px; }
+  .ln-map-head { font-size: 12px; color: var(--gray-400); border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ln-map-row + .ln-map-row { border-top: 1px solid rgba(255,255,255,0.06); }
+  .ln-map-row p { font-size: 14px; font-weight: 300; line-height: 1.6; color: var(--ink-inverse-soft); }
+  .ln-map-row b { font-size: 15px; font-weight: 500; color: var(--ink-inverse); }
+
+  /* segment scoring */
+  .ln-score-wrap { margin-top: 20px; overflow-x: auto; }
+  .ln-score { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 13px; }
+  .ln-score th { text-align: left; font-weight: 400; color: var(--gray-400); padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .ln-score td { padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,0.06); color: var(--ink-inverse-soft); }
+  .ln-score i { font-style: normal; display: inline-block; min-width: 34px; text-align: center; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.05); }
+  .ln-score i[data-v="H"] { background: rgba(255,255,255,0.16); color: var(--ink-inverse); }
+  .ln-score i[data-v="L"] { color: var(--gray-400); background: transparent; }
+  .ln-score tr.p1 td:first-child, .ln-score tr.p1 b { color: var(--ink-inverse); }
+  .ln-score b { font-weight: 500; color: var(--gray-400); }
+  .ln-note { margin-top: 10px; font-size: 12px; color: var(--gray-400); }
+  .ln-segs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .ln-seg { padding: 18px 16px; border-radius: 8px; background: rgba(255,255,255,0.04); min-width: 0; }
+  .ln-seg b { display: block; font-size: 14px; font-weight: 500; color: var(--ink-inverse); margin-bottom: 12px; }
+  .ln-seg span { display: block; font-size: 11px; color: var(--gray-400); margin-top: 10px; }
+  .ln-seg p { font-size: 13px; font-weight: 300; line-height: 1.5; color: var(--ink-inverse-soft); }
+  .ln-seg p.hook { color: var(--ink-inverse); }
+  .ln-label + .ln-segs { margin-top: 12px; }
+
+  /* webinar visuals */
+  .ln-pair { display: grid; grid-template-columns: 16fr 6.75fr; gap: 12px; margin-top: 32px; align-items: start; }
+  .ln-pair img { width: 100%; height: auto; display: block; border-radius: 6px; }
+
+  /* approach: feature to message chain */
+  .ln-chain { margin-top: 36px; border-radius: 8px; overflow: hidden; background: rgba(255,255,255,0.04); }
+  .ln-chain-head, .ln-chain-row { display: grid; grid-template-columns: 1fr 1.6fr 1.2fr 1.6fr; gap: 20px; padding: 14px 20px; align-items: baseline; }
+  .ln-chain-head { font-size: 12px; color: var(--gray-400); border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ln-chain-row + .ln-chain-row { border-top: 1px solid rgba(255,255,255,0.06); }
+  .ln-chain-row b { font-size: 14px; font-weight: 500; color: var(--ink-inverse); }
+  .ln-chain-row p { font-size: 14px; font-weight: 300; line-height: 1.55; color: var(--ink-inverse-soft); }
+  .ln-chain-row i { font-style: normal; font-size: 14px; color: var(--ink-inverse); }
+
+  /* summary of what was produced */
+  .ln-did { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+  .ln-did a { display: block; padding: 20px; border-radius: 8px; background: rgba(255,255,255,0.04); text-decoration: none; color: inherit; transition: background 0.2s ease; }
+  .ln-did a:hover { background: rgba(255,255,255,0.08); }
+  .ln-did b { display: block; font-size: 15px; font-weight: 500; color: var(--ink-inverse); }
+  .ln-did span { display: block; font-size: 12px; color: var(--gray-400); margin: 4px 0 10px; }
+  .ln-did p { font-size: 14px; font-weight: 300; line-height: 1.6; color: var(--ink-inverse-soft); }
+  .ln-sub[id] { scroll-margin-top: 90px; }
+  .ln-did { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ln-did a { grid-column: span 2; }
+  .ln-did a:nth-child(n+4) { grid-column: span 3; }
+
+  /* swipeable carousel ads */
+  .ln-slider { margin-top: 16px; }
+  .ln-slider-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .ln-slider-top b { font-size: 14px; font-weight: 500; color: var(--ink-inverse); margin-right: auto; }
+  .ln-slider-count { font-size: 12px; color: var(--gray-400); font-variant-numeric: tabular-nums; }
+  .ln-slider-btn { width: 32px; height: 32px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: transparent; color: var(--ink-inverse); cursor: pointer; font: 400 14px/1 sans-serif; }
+  .ln-slider-btn:hover { background: rgba(255,255,255,0.08); }
+  .ln-slider-btn:disabled { opacity: 0.3; cursor: default; }
+  .ln-slider-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .ln-slider-track::-webkit-scrollbar { display: none; }
+  .ln-slider-track img { flex: 0 0 calc((100% - 36px) / 4); width: calc((100% - 36px) / 4); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; scroll-snap-align: start; display: block; }
+  .ln-slider + .ln-slider { margin-top: 28px; }
+
+  /* numbers sit at the end of the section they belong to */
+  .ln-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+  .ln-stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ln-stats > div { padding: 24px 22px; border-radius: 8px; background: rgba(255,255,255,0.04); min-width: 0; }
+  .ln-stats .cs-outcome-num { color: var(--ink-inverse); font-size: clamp(24px, 2.4vw, 32px); white-space: nowrap; }
+  .ln-stats .cs-outcome-label { font-weight: 300; color: var(--ink-inverse-soft); margin-bottom: 0; }
+
+  .ln-tests { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 40px; }
+  .ln-test { padding: 24px; border-radius: 8px; background: rgba(255,255,255,0.04); }
+  .ln-test b { display: block; font-weight: 500; color: var(--ink-inverse); font-size: 15px; margin-bottom: 6px; }
+  .ln-test p { font-size: 14px; font-weight: 300; line-height: 1.6; color: var(--ink-inverse-soft); }
+
+  /* featured creator posts, embedded live from each platform (see POSTS below) */
+  .ln-posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-top: 40px; align-items: start; }
+  .ln-post { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .ln-post-meta b { display: block; font-weight: 500; color: var(--ink-inverse); font-size: 15px; }
+  .ln-post-meta span { font-size: 13px; color: var(--gray-400); line-height: 1.5; }
+  .ln-embed { border-radius: 8px; overflow: hidden; background: #fff; }
+  .ln-embed iframe { display: block; width: 100%; border: 0; }
+  .ln-embed.x { background: transparent; }
+  .ln-embed .twitter-tweet { margin: 0 !important; }
+  .ln-embed.empty { background: rgba(255,255,255,0.04); padding: 28px 24px; font-size: 14px; color: var(--gray-400); line-height: 1.6; }
+  .ln-post a.open { font-size: 13px; color: var(--ink-inverse-soft); text-decoration: none; }
+  .ln-post a.open:hover { color: var(--ink-inverse); }
+
+
+  @media (max-width: 860px) {
+    .ln-steps { grid-template-columns: repeat(2, 1fr); }
+    .ln-posts { grid-template-columns: repeat(2, 1fr); }
+    .ln-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ln-stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ln-thumbs { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    .ln-tests.three { grid-template-columns: 1fr; }
+    .ln-frame { grid-template-columns: 130px 1fr; }
+    .ln-segs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ln-did { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ln-slider-track img { flex-basis: calc((100% - 12px) / 2); width: calc((100% - 12px) / 2); }
+    .ln-did a, .ln-did a:nth-child(n+4) { grid-column: auto; }
+    .ln-chain-head { display: none; }
+    .ln-chain-row { grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+    .ln-facts { grid-template-columns: 1fr; gap: 14px; }
+    .ln-map-head, .ln-map-row { grid-template-columns: 1fr 170px; }
+    .ln-frame p { grid-column: 2; }
+    .ln-ads.c6 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .ln-steps, .ln-tests, .ln-posts, .ln-camps { grid-template-columns: 1fr; }
+    .ln-ads.c6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ln-stats .cs-outcome-num { white-space: normal; }
+    .ln-ads.c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ln-stats.three { grid-template-columns: 1fr; }
+    .ln-thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .ln-frame { grid-template-columns: 1fr; gap: 4px; }
+    .ln-segs { grid-template-columns: 1fr; }
+    .ln-did { grid-template-columns: 1fr; }
+    .ln-slider-track img { flex-basis: 78%; width: 78%; }
+    .ln-chain-row { grid-template-columns: 1fr; }
+    .ln-map-head { display: none; }
+    .ln-map-row { grid-template-columns: 1fr; gap: 6px; }
+    .ln-pair { grid-template-columns: 1fr; }
+    .ln-frame p { grid-column: auto; }
+    /* a row of 5 would be tiny on a phone, so it scrolls sideways instead */
+    .ln-ads.c7 { display: flex; overflow-x: auto; scroll-snap-type: x proximity; }
+    .ln-ads.c7 img { flex: 0 0 42%; width: 42%; scroll-snap-align: start; }
+    .ln-ads.c5 { display: flex; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+    .ln-ads.c5 img { flex: 0 0 42%; width: 42%; scroll-snap-align: start; }
+  }
+</style>
   <link rel="stylesheet" href="nav.css">
 </head>
 <body class="cs-body">
 
 <section class="hero-atmosphere">
   <div class="mesh">
-    <div class="mesh-blob warmgray" style="width:44vw; height:44vw; top:-22%; left:-12%;"></div>
-    <div class="mesh-blob key" style="width:28vw; height:28vw; bottom:-10%; right:8%; opacity:0.24;"></div>
+    <div class="mesh-blob green" style="width:36vw; height:36vw; top:-16%; left:-8%; opacity:0.4;"></div>
+    <div class="mesh-blob coolgray" style="width:28vw; height:28vw; bottom:-12%; right:6%; opacity:0.35;"></div>
   </div>
   <div class="grain"></div>
   <div class="cs-wrap">
     <div class="cs-hero">
       <div>
         <a href="projects.html" class="cs-back">← Projects</a>
-        <div class="cs-eyebrow">Marketing internship · Liner AI · Seoul</div>
-        <h1 class="cs-h1">Making an AI research tool's value obvious in one scroll</h1>
-        <p class="cs-desc">Liner is a Seoul-based AI research tool company. As marketing intern, I worked across paid acquisition, influencer partnerships, and copy — all aimed at the same problem: translating a technical product into something a non-technical buyer immediately understood.</p>
+        <div class="cs-eyebrow">Marketing · 2026</div>
+        <h1 class="cs-h1">Liner</h1>
+        <div class="cs-sub"><a href="https://liner.com" target="_blank" rel="noopener">liner.com ↗</a></div>
 
         <div class="cs-meta">
           <div><div class="cs-meta-label">Role</div><div class="cs-meta-value">Marketing Intern</div></div>
-          <div><div class="cs-meta-label">Client</div><div class="cs-meta-value">Liner AI</div></div>
-          <div><div class="cs-meta-label">Scope</div><div class="cs-meta-value">Paid Ads, Influencer Program, Copywriting</div></div>
-          <div><div class="cs-meta-label">Tools</div><div class="cs-meta-value">Google PMax, Figma</div></div>
+          <div><div class="cs-meta-label">Timeline</div><div class="cs-meta-value">2026</div></div>
+          <div><div class="cs-meta-label">Scope</div><div class="cs-meta-value">Product Messaging, Ad Creative (Image &amp; Video), Creator Marketing, Event Marketing</div></div>
+          <div><div class="cs-meta-label">Tools</div><div class="cs-meta-value">Google Ads, Meta Ads, Figma, CapCut, Higgsfield, Passionfroot, Notion</div></div>
         </div>
       </div>
       <div class="cs-hero-media">
-        <div class="ds-placeholder" style="min-height:100%;">Image/video placeholder — Liner product or campaign hero shot</div>
+        <img src="liner/img-01.jpg" alt="Liner brand visual: a row of green and gray diamond shapes around the Liner mark" />
       </div>
     </div>
   </div>
@@ -40,126 +245,506 @@
 
 <div class="cs-wrap">
 
-  <section class="cs-section" data-toc="Problem">
+  <section class="cs-section" data-toc="Approach">
+  <div class="cs-section-head">
+    <div class="cs-section-num">Approach</div>
+    <div>
+      <h2 class="cs-section-title">Understanding the product first</h2>
+      <p class="cs-section-body">Liner has several products, each built for a different user and a different problem. Ad ideas got stronger once the product was clear: what each feature does, which problem it solves, and for whom. Each project below starts there, then shows the work and the results.</p>
+    </div>
+  </div>
+</section>
+
+  <section class="cs-section" data-toc="Performance">
     <div class="cs-section-head">
-      <div class="cs-section-num">
-        <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M10 6.5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="13.2" r="0.9" fill="currentColor"/></svg>
-        Problem
-      </div>
+      <div class="cs-section-num">Performance</div>
       <div>
-        <h2 class="cs-section-title">A powerful product that's hard to explain in an ad</h2>
-        <p class="cs-section-body">Liner's core surfaces — a Search Agent API, Actions built on MCP, and a Model API — are genuinely technical. That's exactly what makes them hard to sell in a 15-second video or a single Instagram caption. Most of the team's existing acquisition content spoke fluently to other engineers, but the campaigns needed to reach a much wider, less technical audience across new international markets.</p>
+        <h2 class="cs-section-title">Performance marketing and experimentation</h2>
+        <p class="cs-section-body">Messaging and creative for Liner's paid acquisition: the browser extension, the mobile app, Liner Scholar and reward ads. All messaging and assets were produced in this role; campaign setup and analysis sat with the performance team.</p>
+        <p class="cs-section-body">Messages were organized in groups, one problem per group, each with a single product demo that could be cut into every ratio. Lower-priority groups got a lighter set: one problem, three tones, two videos. After each round, weak topics were dropped and winning formats became the default.</p>
       </div>
     </div>
-  </section>
 
-  <section class="cs-section" data-toc="Solution">
-    <div class="cs-section-head">
-      <div class="cs-section-num">
-        <svg viewBox="0 0 20 20" fill="none"><path d="M7 15h6M8 17.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 2.5a5.5 5.5 0 00-3 10.1c.5.35.8.9.8 1.5v.4h4.4v-.4c0-.6.3-1.15.8-1.5A5.5 5.5 0 0010 2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-        Solution
-      </div>
-      <div>
-        <h2 class="cs-section-title">Three workstreams, one translation job</h2>
-        <p class="cs-section-body">Rather than treating paid ads, influencer content, and copy as separate lanes, I ran them as one system: <b>paid media to reach new markets, creators to build trust in professional niches, and copy that did the actual work of translating the tech into a plain-language reason to care.</b> Each surface reinforced the same three value props, adapted to its format.</p>
+<h3 class="cs-section-title ln-sub" data-toc-sub="Overview">What was produced</h3>
+<div class="ln-did" data-reveal="fade">
+  <a href="#ln-be"><b>Browser Extension</b><span>Google PMax</span><p>Feature-based message groups, market sets for US/Canada, UK/Australia and Japan (36 images each), student versions, and Indonesian and Vietnamese localization.</p></a>
+  <a href="#ln-app"><b>Liner app, India</b><span>Google App, PMax</span><p>Price and casual-topic sets with images in 3 ratios and a video per topic, plus PMax ads in English, Hindi and Hinglish.</p></a>
+  <a href="#ln-scholar"><b>Liner Scholar</b><span>Meta</span><p>Pain-point and value versions per value proposition, ChatGPT comparison banners, carousels and videos, and retargeting ads.</p></a>      <a href="#ln-ugc"><b>AI creator UGC video ads</b><span>TikTok, Google</span><p>1,000+ short-form videos for 10+ countries, testing hooks, first screens, style and currency, plus 5-slide carousels for 4 markets.</p></a>
+  <a href="#ln-aso"><b>ASO</b><span>Play Store, Chrome Web Store</span><p>India Play Store listing rewritten to match the ads, and 18 Chrome Web Store screenshots in 3 languages.</p></a>
+</div>
+
+    <h3 class="cs-section-title ln-sub" id="ln-be" data-toc-sub="Browser Extension">Browser Extension</h3>
+    <div class="ln-facts">
+      <div><span>Product</span><p>A Chrome extension that summarizes YouTube videos, web pages and PDFs, and answers questions on the page.</p></div>
+      <div><span>Audience</span><p>General users first, then students, who meet these problems every week.</p></div>
+      <div><span>Approach</span><p>One general campaign rebuilt into feature-based message groups, each with its own pain points, then rewritten for students.</p></div>
+    </div>
+    <div class="ln-label">Message map: YouTube summary, student version</div>
+<div class="ln-map" data-reveal="fade">
+  <div class="ln-map-head"><span>Student pain point</span><span>Headline</span></div>
+  <div class="ln-map-row"><p>A 45-minute lecture video is due before tomorrow's class, with other homework still left.</p><b>Skip the Assigned Lecture</b></div>
+  <div class="ln-map-row"><p>Hours of recorded lectures to review the night before a test.</p><b>Study Lectures in Minutes</b></div>
+  <div class="ln-map-row"><p>A group project needs sources from several YouTube videos, and nobody wants to watch them all.</p><b>Get Video Sources Fast</b></div>
+</div>
+    <div class="ln-label">Student versions: one column per feature, one row per pain point</div>
+    <div class="ln-ads c5" data-reveal="pop">
+      <img src="liner/ads/be-s-01.jpg" alt="Browser Extension student ad" loading="lazy">
+      <img src="liner/ads/be-s-04.jpg" alt="Browser Extension student ad" loading="lazy">
+      <img src="liner/ads/be-s-07.jpg" alt="Browser Extension student ad" loading="lazy">
+      <img src="liner/ads/be-s-10.jpg" alt="Browser Extension student ad" loading="lazy">
+      <img src="liner/ads/be-s-13.jpg" alt="Browser Extension student ad" loading="lazy">
+      <img src="liner/ads/be-s-02.jpg" alt="Browser Extension student ad" loading="lazy">
+      <img src="liner/ads/be-s-05.jpg" alt="Browser Extension student ad" loading="lazy">
+      <img src="liner/ads/be-s-08.jpg" alt="Browser Extension student ad" loading="lazy">
+      <img src="liner/ads/be-s-11.jpg" alt="Browser Extension student ad" loading="lazy">
+      <img src="liner/ads/be-s-14.jpg" alt="Browser Extension student ad" loading="lazy">
+      <img src="liner/ads/be-s-03.jpg" alt="Browser Extension student ad" loading="lazy">
+      <img src="liner/ads/be-s-06.jpg" alt="Browser Extension student ad" loading="lazy">
+      <img src="liner/ads/be-s-09.jpg" alt="Browser Extension student ad" loading="lazy">
+      <img src="liner/ads/be-s-12.jpg" alt="Browser Extension student ad" loading="lazy">
+      <img src="liner/ads/be-s-15.jpg" alt="Browser Extension student ad" loading="lazy">
+    </div>
+    <div class="ln-label">Market versions: 12 messages in 3 ratios for each market (US/Canada shown)</div>
+    <div class="ln-ads c6" data-reveal="pop">
+      <img src="liner/ads/be-01.jpg" alt="Browser Extension ad" loading="lazy">
+      <img src="liner/ads/be-02.jpg" alt="Browser Extension ad" loading="lazy">
+      <img src="liner/ads/be-03.jpg" alt="Browser Extension ad" loading="lazy">
+      <img src="liner/ads/be-04.jpg" alt="Browser Extension ad" loading="lazy">
+      <img src="liner/ads/be-05.jpg" alt="Browser Extension ad" loading="lazy">
+      <img src="liner/ads/be-06.jpg" alt="Browser Extension ad" loading="lazy">
+      <img src="liner/ads/be-07.jpg" alt="Browser Extension ad" loading="lazy">
+      <img src="liner/ads/be-08.jpg" alt="Browser Extension ad" loading="lazy">
+      <img src="liner/ads/be-09.jpg" alt="Browser Extension ad" loading="lazy">
+      <img src="liner/ads/be-10.jpg" alt="Browser Extension ad" loading="lazy">
+      <img src="liner/ads/be-11.jpg" alt="Browser Extension ad" loading="lazy">
+      <img src="liner/ads/be-12.jpg" alt="Browser Extension ad" loading="lazy">
+    </div>
+    <div class="ln-label">Southeast Asia expansion: the student messages localized into Indonesian and Vietnamese</div>
+    <div class="ln-ads c6" data-reveal="pop">
+      <img src="liner/ads/be-id-1.jpg" alt="Browser Extension ad localized for Southeast Asia" loading="lazy">
+      <img src="liner/ads/be-id-2.jpg" alt="Browser Extension ad localized for Southeast Asia" loading="lazy">
+      <img src="liner/ads/be-id-3.jpg" alt="Browser Extension ad localized for Southeast Asia" loading="lazy">
+      <img src="liner/ads/be-vt-1.jpg" alt="Browser Extension ad localized for Southeast Asia" loading="lazy">
+      <img src="liner/ads/be-vt-2.jpg" alt="Browser Extension ad localized for Southeast Asia" loading="lazy">
+      <img src="liner/ads/be-vt-3.jpg" alt="Browser Extension ad localized for Southeast Asia" loading="lazy">
+    </div>
+    <p class="cs-section-body ln-lead ln-result">Cost per install fell from about 20,000 KRW to 9,400 KRW over October as the new message groups ran, alongside landing page improvements. When Southeast Asia installs came in at about a quarter of the US cost, the India daily budget was raised about 5.9x.</p>
+
+    <h3 class="cs-section-title ln-sub" id="ln-app" data-toc-sub="Liner app, India">Liner app, India</h3>
+    <div class="ln-facts">
+      <div><span>Product</span><p>A mobile AI chat app that earns ad revenue each time a user chats.</p></div>
+      <div><span>Goal</span><p>Conversations, not just installs, so messages needed a reason to keep coming back.</p></div>
+      <div><span>Approach</span><p>Start with price ("Like ChatGPT, for less"), read the asset report, then move to the topics people kept asking about.</p></div>
+    </div>
+    <div class="ln-label">Round 1: price message in portrait and landscape</div>
+    <div class="ln-ads c5" data-reveal="pop">
+      <img src="liner/ads/app-p-01.jpg" alt="App install ad, portrait" loading="lazy">
+      <img src="liner/ads/app-p-02.jpg" alt="App install ad, portrait" loading="lazy">
+      <img src="liner/ads/app-p-03.jpg" alt="App install ad, portrait" loading="lazy">
+      <img src="liner/ads/app-p-04.jpg" alt="App install ad, portrait" loading="lazy">
+      <img src="liner/ads/app-p-05.jpg" alt="App install ad, portrait" loading="lazy">
+    </div>
+    <div class="ln-ads c5" data-reveal="pop">
+      <img src="liner/ads/app-l-01.jpg" alt="App install ad, landscape" loading="lazy">
+      <img src="liner/ads/app-l-02.jpg" alt="App install ad, landscape" loading="lazy">
+      <img src="liner/ads/app-l-03.jpg" alt="App install ad, landscape" loading="lazy">
+      <img src="liner/ads/app-l-04.jpg" alt="App install ad, landscape" loading="lazy">
+      <img src="liner/ads/app-l-05.jpg" alt="App install ad, landscape" loading="lazy">
+    </div>
+    <p class="cs-section-body ln-lead ln-gap">The asset report showed landscape video performing best, the tutor concept worst and casual topics best. The next round became five casual topics, each built around "Keep Asking": astrology, compatibility, free therapy, shopping and short dramas.</p>
+    <div class="ln-label">Round 2: casual topics</div>
+    <div class="ln-ads c5" data-reveal="pop">
+      <img src="liner/ads/in-casual-1.jpg" alt="India casual topic ad" loading="lazy">
+      <img src="liner/ads/in-casual-2.jpg" alt="India casual topic ad" loading="lazy">
+      <img src="liner/ads/in-casual-3.jpg" alt="India casual topic ad" loading="lazy">
+      <img src="liner/ads/in-casual-4.jpg" alt="India casual topic ad" loading="lazy">
+      <img src="liner/ads/in-casual-5.jpg" alt="India casual topic ad" loading="lazy">
+    </div>
+    <div class="ln-label">Performance Max: the same messages in English, Hindi and Hinglish</div>
+    <div class="ln-ads c6" data-reveal="pop">
+      <img src="liner/ads/pmax-01.jpg" alt="India PMax ad" loading="lazy">
+      <img src="liner/ads/pmax-02.jpg" alt="India PMax ad" loading="lazy">
+      <img src="liner/ads/pmax-03.jpg" alt="India PMax ad" loading="lazy">
+      <img src="liner/ads/pmax-04.jpg" alt="India PMax ad" loading="lazy">
+      <img src="liner/ads/pmax-05.jpg" alt="India PMax ad" loading="lazy">
+      <img src="liner/ads/pmax-06.jpg" alt="India PMax ad" loading="lazy">
+      <img src="liner/ads/pmax-07.jpg" alt="India PMax ad" loading="lazy">
+      <img src="liner/ads/pmax-08.jpg" alt="India PMax ad" loading="lazy">
+      <img src="liner/ads/pmax-09.jpg" alt="India PMax ad" loading="lazy">
+      <img src="liner/ads/pmax-10.jpg" alt="India PMax ad" loading="lazy">
+      <img src="liner/ads/pmax-11.jpg" alt="India PMax ad" loading="lazy">
+      <img src="liner/ads/pmax-12.jpg" alt="India PMax ad" loading="lazy">
+    </div>
+    <p class="cs-section-body ln-lead ln-result">Cost per install went from 149 KRW to under 100 KRW, with cost per chat around 300 to 350 KRW.</p>
+
+    <h3 class="cs-section-title ln-sub" id="ln-scholar" data-toc-sub="Liner Scholar">Liner Scholar</h3>
+    <div class="ln-facts">
+      <div><span>Product</span><p>An AI research tool for graduate students and researchers.</p></div>
+      <div><span>Audience</span><p>Grad students writing papers, most of whom already use ChatGPT.</p></div>
+      <div><span>Approach</span><p>Messages split by value proposition (introduction writing, pre-submission review, citations, finding prior research), each written as a pain-point version and a value version.</p></div>
+    </div>
+    <div class="ln-label">Pain-point vs. value versions: introduction writing, pre-submission review, citations</div>
+    <div class="ln-ads c6" data-reveal="pop">
+      <img src="liner/ads/sch-pv-1.jpg" alt="Liner Scholar pain-point and value ad" loading="lazy">
+      <img src="liner/ads/sch-pv-2.jpg" alt="Liner Scholar pain-point and value ad" loading="lazy">
+      <img src="liner/ads/sch-pv-3.jpg" alt="Liner Scholar pain-point and value ad" loading="lazy">
+      <img src="liner/ads/sch-pv-4.jpg" alt="Liner Scholar pain-point and value ad" loading="lazy">
+      <img src="liner/ads/sch-pv-5.jpg" alt="Liner Scholar pain-point and value ad" loading="lazy">
+      <img src="liner/ads/sch-pv-6.jpg" alt="Liner Scholar pain-point and value ad" loading="lazy">
+    </div>
+    <p class="cs-section-body ln-lead ln-gap">The next set compared the same task in both tools, using the doubts grad students already have about ChatGPT: an introduction that reads as AI-written, review comments with no clear location, citations that may not exist.</p>
+    <div class="ln-label">ChatGPT comparison banners for Meta</div>
+    <div class="ln-ads c3" data-reveal="pop">
+      <img src="liner/ads/sch-gpt-1.jpg" alt="Liner Scholar ChatGPT comparison ad" loading="lazy">
+      <img src="liner/ads/sch-gpt-2.jpg" alt="Liner Scholar ChatGPT comparison ad" loading="lazy">
+      <img src="liner/ads/sch-gpt-3.jpg" alt="Liner Scholar ChatGPT comparison ad" loading="lazy">
+    </div>
+    <div class="ln-label">ChatGPT comparison carousels: all three versions, 7 slides each (swipe or use the arrows)</div>
+    <div class="ln-slider" data-reveal="fade">
+      <div class="ln-slider-top"><b>A. Introduction writing</b><span class="ln-slider-count">1 / 7</span><button type="button" class="ln-slider-btn" data-dir="-1" aria-label="Previous slide">←</button><button type="button" class="ln-slider-btn" data-dir="1" aria-label="Next slide">→</button></div>
+      <div class="ln-slider-track">
+        <img src="liner/ads/sch-cara-1.jpg" alt="Liner Scholar carousel A. Introduction writing, slide 1" loading="lazy">
+        <img src="liner/ads/sch-cara-2.jpg" alt="Liner Scholar carousel A. Introduction writing, slide 2" loading="lazy">
+        <img src="liner/ads/sch-cara-3.jpg" alt="Liner Scholar carousel A. Introduction writing, slide 3" loading="lazy">
+        <img src="liner/ads/sch-cara-4.jpg" alt="Liner Scholar carousel A. Introduction writing, slide 4" loading="lazy">
+        <img src="liner/ads/sch-cara-5.jpg" alt="Liner Scholar carousel A. Introduction writing, slide 5" loading="lazy">
+        <img src="liner/ads/sch-cara-6.jpg" alt="Liner Scholar carousel A. Introduction writing, slide 6" loading="lazy">
+        <img src="liner/ads/sch-cara-7.jpg" alt="Liner Scholar carousel A. Introduction writing, slide 7" loading="lazy">
       </div>
     </div>
-  </section>
+    <div class="ln-slider" data-reveal="fade">
+      <div class="ln-slider-top"><b>B. Pre-submission review</b><span class="ln-slider-count">1 / 7</span><button type="button" class="ln-slider-btn" data-dir="-1" aria-label="Previous slide">←</button><button type="button" class="ln-slider-btn" data-dir="1" aria-label="Next slide">→</button></div>
+      <div class="ln-slider-track">
+        <img src="liner/ads/sch-carb-1.jpg" alt="Liner Scholar carousel B. Pre-submission review, slide 1" loading="lazy">
+        <img src="liner/ads/sch-carb-2.jpg" alt="Liner Scholar carousel B. Pre-submission review, slide 2" loading="lazy">
+        <img src="liner/ads/sch-carb-3.jpg" alt="Liner Scholar carousel B. Pre-submission review, slide 3" loading="lazy">
+        <img src="liner/ads/sch-carb-4.jpg" alt="Liner Scholar carousel B. Pre-submission review, slide 4" loading="lazy">
+        <img src="liner/ads/sch-carb-5.jpg" alt="Liner Scholar carousel B. Pre-submission review, slide 5" loading="lazy">
+        <img src="liner/ads/sch-carb-6.jpg" alt="Liner Scholar carousel B. Pre-submission review, slide 6" loading="lazy">
+        <img src="liner/ads/sch-carb-7.jpg" alt="Liner Scholar carousel B. Pre-submission review, slide 7" loading="lazy">
+      </div>
+    </div>
+    <div class="ln-slider" data-reveal="fade">
+      <div class="ln-slider-top"><b>C. Citations</b><span class="ln-slider-count">1 / 7</span><button type="button" class="ln-slider-btn" data-dir="-1" aria-label="Previous slide">←</button><button type="button" class="ln-slider-btn" data-dir="1" aria-label="Next slide">→</button></div>
+      <div class="ln-slider-track">
+        <img src="liner/ads/sch-carc-1.jpg" alt="Liner Scholar carousel C. Citations, slide 1" loading="lazy">
+        <img src="liner/ads/sch-carc-2.jpg" alt="Liner Scholar carousel C. Citations, slide 2" loading="lazy">
+        <img src="liner/ads/sch-carc-3.jpg" alt="Liner Scholar carousel C. Citations, slide 3" loading="lazy">
+        <img src="liner/ads/sch-carc-4.jpg" alt="Liner Scholar carousel C. Citations, slide 4" loading="lazy">
+        <img src="liner/ads/sch-carc-5.jpg" alt="Liner Scholar carousel C. Citations, slide 5" loading="lazy">
+        <img src="liner/ads/sch-carc-6.jpg" alt="Liner Scholar carousel C. Citations, slide 6" loading="lazy">
+        <img src="liner/ads/sch-carc-7.jpg" alt="Liner Scholar carousel C. Citations, slide 7" loading="lazy">
+      </div>
+    </div>
+    <p class="cs-section-body ln-lead ln-result">A pain-point image ran about 27% below the campaign average cost per sign-up and became the baseline for retargeting and copy tests. Two of the three comparison banners stayed in as winners after Meta creative testing.</p>
 
-  <section class="cs-section" data-toc="Research">
-    <div class="cs-split reverse" data-reveal="fade">
-      <div>
-        <div class="cs-section-num" style="margin-bottom: 18px;">
-          <svg viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 16.5l-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          Research
+    <h3 class="cs-section-title ln-sub" id="ln-ugc" data-toc-sub="UGC video ads">AI creator UGC video ads</h3>
+    <p class="cs-section-body ln-lead">Most of the messaging and content experiments ran as short-form, UGC-style video ads with AI-generated creators. Over 1,000 videos were made, mainly for reward ads (people watch an ad to earn a reward) across 10+ countries, each with local language, subtitles and currency.</p>
+    <div class="ln-tests">
+      <div class="ln-test"><b>Hook</b><p>Only the first seconds of the Japan video changed.</p></div>
+      <div class="ln-test"><b>First screen</b><p>Three versions (A/B/C) of the opening screen for Japan.</p></div>
+      <div class="ln-test"><b>Style</b><p>One line for Canada in illustration, top-down, screen demo and creator styles.</p></div>
+      <div class="ln-test"><b>Local currency</b><p>Price messages in Canadian, Australian and Indian currency.</p></div>
+    </div>
+    <div class="ln-label">Video thumbnails, a sample shown for reference</div>
+    <div class="ln-ads ln-thumbs" data-reveal="pop">
+      <img src="liner/ads/th-01.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-02.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-03.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-04.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-05.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-06.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-07.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-08.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-09.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-10.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-11.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-12.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-13.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-14.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-15.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-16.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-17.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-18.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-19.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-20.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-21.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-22.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-23.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-24.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-25.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-26.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-27.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-28.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-29.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-30.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-31.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-32.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-33.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-34.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-35.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-36.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-37.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-38.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-39.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-40.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-41.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-42.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-43.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-44.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-45.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-46.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-47.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-48.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-49.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-50.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-51.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-52.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-53.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-54.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-55.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-56.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-57.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-58.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-59.jpg" alt="UGC ad thumbnail" loading="lazy">
+      <img src="liner/ads/th-60.jpg" alt="UGC ad thumbnail" loading="lazy">
+    </div>
+    <div class="ln-label">TikTok carousels: one row per design round, 70 slides</div>
+      <div class="ln-car-tabs" data-reveal="fade">
+        <div class="ln-tabs" role="tablist" aria-label="Carousel market">
+          <button type="button" role="tab" aria-selected="true" data-tab="jp">Japan <span>4</span></button>
+          <button type="button" role="tab" aria-selected="false" data-tab="ca">Canada <span>4</span></button>
+          <button type="button" role="tab" aria-selected="false" data-tab="au">Australia <span>2</span></button>
+          <button type="button" role="tab" aria-selected="false" data-tab="ar">Arabic <span>3</span></button>
+          <button type="button" role="tab" aria-selected="false" data-tab="en">English <span>1</span></button>
         </div>
-        <h2 class="cs-section-title">Finding where the professionals already were</h2>
-        <p class="cs-section-body">Rather than guessing at new markets, I looked at where Liner's existing technical audience already clustered — tech, AI, finance, and DevOps communities on LinkedIn, X, and Substack — and used that to prioritize which of six candidate countries to expand PMax targeting into first.</p>
-        <div class="cs-tag-row">
-          <span class="cs-tag">Indonesia</span><span class="cs-tag">Australia</span><span class="cs-tag">Canada</span>
-          <span class="cs-tag">Japan</span><span class="cs-tag">UK</span><span class="cs-tag">India</span><span class="cs-tag">US</span>
+        <div class="ln-car-panel" role="tabpanel" data-panel="jp">
+          <div class="ln-ads c5 ln-car">
+          <img src="liner/ads/car-jp-1-1.jpg" alt="Japan carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-jp-1-2.jpg" alt="Japan carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-jp-1-3.jpg" alt="Japan carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-jp-1-4.jpg" alt="Japan carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-jp-1-5.jpg" alt="Japan carousel, round 1" loading="lazy">
+          </div>
+          <div class="ln-ads c5 ln-car">
+          <img src="liner/ads/car-jp-2-1.jpg" alt="Japan carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-jp-2-2.jpg" alt="Japan carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-jp-2-3.jpg" alt="Japan carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-jp-2-4.jpg" alt="Japan carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-jp-2-5.jpg" alt="Japan carousel, round 2" loading="lazy">
+          </div>
+          <div class="ln-ads c5 ln-car">
+          <img src="liner/ads/car-jp-3-1.jpg" alt="Japan carousel, round 3" loading="lazy">
+        <img src="liner/ads/car-jp-3-2.jpg" alt="Japan carousel, round 3" loading="lazy">
+        <img src="liner/ads/car-jp-3-3.jpg" alt="Japan carousel, round 3" loading="lazy">
+        <img src="liner/ads/car-jp-3-4.jpg" alt="Japan carousel, round 3" loading="lazy">
+        <img src="liner/ads/car-jp-3-5.jpg" alt="Japan carousel, round 3" loading="lazy">
+          </div>
+          <div class="ln-ads c5 ln-car">
+          <img src="liner/ads/car-jp-4-1.jpg" alt="Japan carousel, round 4" loading="lazy">
+        <img src="liner/ads/car-jp-4-2.jpg" alt="Japan carousel, round 4" loading="lazy">
+        <img src="liner/ads/car-jp-4-3.jpg" alt="Japan carousel, round 4" loading="lazy">
+        <img src="liner/ads/car-jp-4-4.jpg" alt="Japan carousel, round 4" loading="lazy">
+        <img src="liner/ads/car-jp-4-5.jpg" alt="Japan carousel, round 4" loading="lazy">
+          </div>
+        </div>
+        <div class="ln-car-panel" role="tabpanel" data-panel="ca" hidden>
+          <div class="ln-ads c5 ln-car">
+          <img src="liner/ads/car-ca-1-1.jpg" alt="Canada carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-ca-1-2.jpg" alt="Canada carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-ca-1-3.jpg" alt="Canada carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-ca-1-4.jpg" alt="Canada carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-ca-1-5.jpg" alt="Canada carousel, round 1" loading="lazy">
+          </div>
+          <div class="ln-ads c5 ln-car">
+          <img src="liner/ads/car-ca-2-1.jpg" alt="Canada carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-ca-2-2.jpg" alt="Canada carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-ca-2-3.jpg" alt="Canada carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-ca-2-4.jpg" alt="Canada carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-ca-2-5.jpg" alt="Canada carousel, round 2" loading="lazy">
+          </div>
+          <div class="ln-ads c5 ln-car">
+          <img src="liner/ads/car-ca-3-1.jpg" alt="Canada carousel, round 3" loading="lazy">
+        <img src="liner/ads/car-ca-3-2.jpg" alt="Canada carousel, round 3" loading="lazy">
+        <img src="liner/ads/car-ca-3-3.jpg" alt="Canada carousel, round 3" loading="lazy">
+        <img src="liner/ads/car-ca-3-4.jpg" alt="Canada carousel, round 3" loading="lazy">
+        <img src="liner/ads/car-ca-3-5.jpg" alt="Canada carousel, round 3" loading="lazy">
+          </div>
+          <div class="ln-ads c5 ln-car">
+          <img src="liner/ads/car-ca-4-1.jpg" alt="Canada carousel, round 4" loading="lazy">
+        <img src="liner/ads/car-ca-4-2.jpg" alt="Canada carousel, round 4" loading="lazy">
+        <img src="liner/ads/car-ca-4-3.jpg" alt="Canada carousel, round 4" loading="lazy">
+        <img src="liner/ads/car-ca-4-4.jpg" alt="Canada carousel, round 4" loading="lazy">
+        <img src="liner/ads/car-ca-4-5.jpg" alt="Canada carousel, round 4" loading="lazy">
+          </div>
+        </div>
+        <div class="ln-car-panel" role="tabpanel" data-panel="au" hidden>
+          <div class="ln-ads c5 ln-car">
+          <img src="liner/ads/car-au-1-1.jpg" alt="Australia carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-au-1-2.jpg" alt="Australia carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-au-1-3.jpg" alt="Australia carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-au-1-4.jpg" alt="Australia carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-au-1-5.jpg" alt="Australia carousel, round 1" loading="lazy">
+          </div>
+          <div class="ln-ads c5 ln-car">
+          <img src="liner/ads/car-au-2-1.jpg" alt="Australia carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-au-2-2.jpg" alt="Australia carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-au-2-3.jpg" alt="Australia carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-au-2-4.jpg" alt="Australia carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-au-2-5.jpg" alt="Australia carousel, round 2" loading="lazy">
+          </div>
+        </div>
+        <div class="ln-car-panel" role="tabpanel" data-panel="ar" hidden>
+          <div class="ln-ads c5 ln-car">
+          <img src="liner/ads/car-ar-1-1.jpg" alt="Arabic carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-ar-1-2.jpg" alt="Arabic carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-ar-1-3.jpg" alt="Arabic carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-ar-1-4.jpg" alt="Arabic carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-ar-1-5.jpg" alt="Arabic carousel, round 1" loading="lazy">
+          </div>
+          <div class="ln-ads c5 ln-car">
+          <img src="liner/ads/car-ar-2-1.jpg" alt="Arabic carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-ar-2-2.jpg" alt="Arabic carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-ar-2-3.jpg" alt="Arabic carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-ar-2-4.jpg" alt="Arabic carousel, round 2" loading="lazy">
+        <img src="liner/ads/car-ar-2-5.jpg" alt="Arabic carousel, round 2" loading="lazy">
+          </div>
+          <div class="ln-ads c5 ln-car">
+          <img src="liner/ads/car-ar-3-1.jpg" alt="Arabic carousel, round 3" loading="lazy">
+        <img src="liner/ads/car-ar-3-2.jpg" alt="Arabic carousel, round 3" loading="lazy">
+        <img src="liner/ads/car-ar-3-3.jpg" alt="Arabic carousel, round 3" loading="lazy">
+        <img src="liner/ads/car-ar-3-4.jpg" alt="Arabic carousel, round 3" loading="lazy">
+        <img src="liner/ads/car-ar-3-5.jpg" alt="Arabic carousel, round 3" loading="lazy">
+          </div>
+        </div>
+        <div class="ln-car-panel" role="tabpanel" data-panel="en" hidden>
+          <div class="ln-ads c5 ln-car">
+          <img src="liner/ads/car-en-1-1.jpg" alt="English carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-en-1-2.jpg" alt="English carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-en-1-3.jpg" alt="English carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-en-1-4.jpg" alt="English carousel, round 1" loading="lazy">
+        <img src="liner/ads/car-en-1-5.jpg" alt="English carousel, round 1" loading="lazy">
+          </div>
         </div>
       </div>
-      <div class="cs-split-media">
-        <div class="ds-placeholder" style="aspect-ratio:1/1;">Image placeholder — market/audience research summary</div>
-      </div>
+
+    <p class="cs-section-body ln-lead ln-result">The India lookalike reward campaign reached a 52.07% return on ad spend, meeting the internal target. Cost per visitor by country guided where the budget moved next.</p>
+
+    <h3 class="cs-section-title ln-sub" id="ln-aso" data-toc-sub="ASO">ASO</h3>
+    <p class="cs-section-body ln-lead ">Store pages need to keep the ad's promise. The India Play Store listing was rewritten to follow the ad messages, and 18 Chrome Web Store screenshots were made in English, Korean and Japanese (English shown).</p>
+    <div class="ln-ads c3" data-reveal="pop">
+      <img src="liner/ads/store-01.jpg" alt="Chrome Web Store screenshot" loading="lazy">
+      <img src="liner/ads/store-02.jpg" alt="Chrome Web Store screenshot" loading="lazy">
+      <img src="liner/ads/store-03.jpg" alt="Chrome Web Store screenshot" loading="lazy">
+      <img src="liner/ads/store-04.jpg" alt="Chrome Web Store screenshot" loading="lazy">
+      <img src="liner/ads/store-05.jpg" alt="Chrome Web Store screenshot" loading="lazy">
+      <img src="liner/ads/store-06.jpg" alt="Chrome Web Store screenshot" loading="lazy">
+    </div>
+
+    <h3 class="cs-section-title ln-sub" data-toc-sub="Results">Campaign results</h3>
+    <div class="ln-stats " data-reveal="fade">
+      <div><div class="cs-outcome-num">1,000+</div><div class="cs-outcome-label">Short-form UGC video ads with AI creators</div></div>
+      <div><div class="cs-outcome-num">~27%</div><div class="cs-outcome-label">Lower cost per sign-up for a Scholar pain-point image vs. campaign average</div></div>
+      <div><div class="cs-outcome-num">9,400 KRW</div><div class="cs-outcome-label">Browser Extension cost per install in late October, from ~20,000 KRW</div></div>
+      <div><div class="cs-outcome-num">&lt;100 KRW</div><div class="cs-outcome-label">India app cost per install, from 149 KRW</div></div>
     </div>
   </section>
 
-  <section class="cs-section" data-toc="Testing & Iteration">
+  <section class="cs-section" data-toc="API + MCP">
     <div class="cs-section-head">
-      <div class="cs-section-num">
-        <svg viewBox="0 0 20 20" fill="none"><path d="M3 13l4.5-4.5L11 12l6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 6H17v3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Testing &amp; iteration
-      </div>
+      <div class="cs-section-num">API + MCP</div>
       <div>
-        <h2 class="cs-section-title">Rebuilding the ad creative until it actually converted</h2>
-        <p class="cs-section-body">The first round of PMax creative for the browser extension and ChatGPT plugin under-performed against the core product's ads — early feedback made clear the value prop wasn't landing without the product's own context. I rebuilt the creative for each surface separately across static, 16:9, and 9:16 formats, testing which framing of "what this actually does for you" held attention longest before rolling the winning direction out across all seven markets.</p>
+        <h2 class="cs-section-title">API and MCP products</h2>
+        <p class="cs-section-body">Liner's developer products are technical and hard to explain in a short ad. Positioning started with learning each product in depth, without a technical background, by testing it directly and writing a creator content guide for every product.</p>
       </div>
     </div>
-    <div class="cs-grid-2">
-      <div class="ds-placeholder" style="aspect-ratio:9/16;">Image placeholder — early creative draft</div>
-      <div class="ds-placeholder" style="aspect-ratio:9/16;">Image placeholder — revised, tested creative</div>
+
+    <h3 class="cs-section-title ln-sub" data-toc-sub="Product framing">Product framing</h3>
+    <p class="cs-section-body ln-lead ">Who each product is for, and the core message used.</p>
+    <div class="ln-frames" data-reveal="fade">
+      <div class="ln-frame"><b>Search API</b><span>Developers building AI search or agents</span><p>Accurate answers with citations from a single request.</p></div>
+      <div class="ln-frame"><b>Model API</b><span>Developers sending every request to one expensive model</span><p>Each request goes to the model that fits it, so it costs less. Switching takes two lines of code.</p></div>
+      <div class="ln-frame"><b>Web Search MCP</b><span>Developers using Claude Code or Cursor</span><p>Models only know old information. This adds live web search with sources, and it is free to start.</p></div>
+      <div class="ln-frame"><b>Actions MCP</b><span>Developers, and people who use AI every day</span><p>For developers: stop installing a new MCP for every tool. For everyone else: add it to your AI once, then just ask, with no words like "MCP" or "API".</p></div>
+      <div class="ln-frame"><b>Finance MCP</b><span>Retail investors in Korea</span><p>Paste a news headline and see what it means for the stocks you own. The word "MCP" is never used.</p></div>
     </div>
+    <p class="cs-section-body ln-lead ln-gap">Each guide followed the same structure: the scene every video must show (a real screen recording of the product working), angles to choose from, short setup steps, and guardrails such as hiding API keys, no unsupported claims and clear ad disclosure.</p>
+
+    <h3 class="cs-section-title ln-sub" data-toc-sub="Segment strategy">Actions MCP segment strategy</h3>
+    <p class="cs-section-body ln-lead ">Actions connects an AI assistant to the apps people already use. With no dedicated PM, the launch audience was chosen by researching 14 job groups and scoring each on AI adoption, workflow fit, creator reach and how easy a 15-second demo would be.</p>
+    <div class="ln-score-wrap" data-reveal="fade"><table class="ln-score">
+      <thead><tr><th>Job group</th><th>AI use</th><th>Workflow fit</th><th>Creator reach</th><th>Demo ease</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr class="p1"><td>Dev / IT</td><td><i data-v="H">H</i></td><td><i data-v="H">H</i></td><td><i data-v="H">H</i></td><td><i data-v="H">H</i></td><td><b>P1</b></td></tr>
+        <tr class="p1"><td>Performance marketing</td><td><i data-v="M">M–H</i></td><td><i data-v="H">H</i></td><td><i data-v="H">H</i></td><td><i data-v="H">H</i></td><td><b>P1</b></td></tr>
+        <tr class="p1"><td>Content / media</td><td><i data-v="M">M–H</i></td><td><i data-v="M">M–H</i></td><td><i data-v="H">H</i></td><td><i data-v="H">H</i></td><td><b>P1</b></td></tr>
+        <tr class="p1"><td>Product</td><td><i data-v="M">M–H</i></td><td><i data-v="H">H</i></td><td><i data-v="M">M–H</i></td><td><i data-v="H">H</i></td><td><b>P1</b></td></tr>
+        <tr class="p1"><td>Sales / customer-facing</td><td><i data-v="H">H</i></td><td><i data-v="H">H</i></td><td><i data-v="M">M</i></td><td><i data-v="H">H</i></td><td><b>P1</b></td></tr>
+        <tr class="p2"><td>Design</td><td><i data-v="M">M</i></td><td><i data-v="M">M–H</i></td><td><i data-v="M">M–H</i></td><td><i data-v="M">M</i></td><td><b>P2</b></td></tr>
+        <tr class="p2"><td>Founders / solo business</td><td><i data-v="M">M–H</i></td><td><i data-v="M">M–H</i></td><td><i data-v="H">H</i></td><td><i data-v="M">M</i></td><td><b>P2</b></td></tr>
+        <tr class="p2"><td>Operations / admin</td><td><i data-v="H">H</i></td><td><i data-v="H">H</i></td><td><i data-v="L">L–M</i></td><td><i data-v="H">H</i></td><td><b>P2</b></td></tr>
+        <tr class="p3"><td>Education / research</td><td><i data-v="M">M</i></td><td><i data-v="M">M</i></td><td><i data-v="M">M</i></td><td><i data-v="M">M</i></td><td><b>P3</b></td></tr>
+        <tr class="p3"><td>Healthcare</td><td><i data-v="L">L–M</i></td><td><i data-v="L">L–M</i></td><td><i data-v="L">L</i></td><td><i data-v="L">L</i></td><td><b>P3</b></td></tr>
+      </tbody>
+    </table></div>
+    <p class="ln-note">10 of the 14 job groups shown. Scores come from public AI-adoption research (Anthropic, Microsoft, Gallup) and the Actions app catalog.</p>
+    <div class="ln-label">Five priority segments: pain point and hook</div>
+    <div class="ln-segs" data-reveal="fade">
+      <div class="ln-seg"><b>Dev / IT</b><span>Pain point</span><p>Copying between tabs after every alert</p><span>Hook</span><p class="hook">"Sentry alert to Linear ticket to Slack. One prompt."</p></div>
+      <div class="ln-seg"><b>Performance marketing</b><span>Pain point</span><p>Opening five ad dashboards every Monday</p><span>Hook</span><p class="hook">"Five ad dashboards. One question."</p></div>
+      <div class="ln-seg"><b>Content / media</b><span>Pain point</span><p>Re-sharing campaign updates by hand</p><span>Hook</span><p class="hook">"Stop copy-pasting your campaign update into Slack."</p></div>
+      <div class="ln-seg"><b>Product</b><span>Pain point</span><p>Feedback scattered across tickets, Slack and metrics</p><span>Hook</span><p class="hook">"Your standup notes write themselves."</p></div>
+      <div class="ln-seg"><b>Sales</b><span>Pain point</span><p>CRM notes, follow-ups and scheduling after every call</p><span>Hook</span><p class="hook">"Log the call, send the follow-up, book the next one."</p></div>
+    </div>
+    <p class="cs-section-body ln-lead ln-gap">Each segment's tool stack was then mapped to the integrations Actions would need, and API access for 14 third-party tools was checked (authentication, plan limits, deprecations) to produce a prioritized integration request list.</p>
+
+<h3 class="cs-section-title ln-sub" data-toc-sub="Developer creators">Influencer partnerships</h3>
+<p class="cs-section-body ln-lead">An API or MCP is not something people use on its own. It is a piece developers plug into products they are already building. So the audience was developers with projects of their own, and the goal was to make Liner a familiar name in that community: something they had seen working in real code, not in an ad.</p>
+<p class="cs-section-body ln-lead">That set the creator choice. Instead of general AI or productivity accounts, the program worked with developer creators who build and share real projects, and whose followers build too.</p>
+<div class="ln-steps ln-flow">
+  <div class="ln-step"><div class="ln-step-num">01</div><div class="ln-step-title">Developer creators</div><p class="ln-step-text">Engineers and builders who post their own work, with technical audiences.</p></div>
+  <div class="ln-step"><div class="ln-step-num">02</div><div class="ln-step-title">A real project</div><p class="ln-step-text">Each creator built something real, with a Liner API or MCP as one part of it.</p></div>
+  <div class="ln-step"><div class="ln-step-num">03</div><div class="ln-step-title">A public GitHub repo</div><p class="ln-step-text">The code was shared with their community, open to read, fork and run.</p></div>
+  <div class="ln-step"><div class="ln-step-num">04</div><div class="ln-step-title">Fits existing work</div><p class="ln-step-text">Viewers could see how Liner slots into projects they already have.</p></div>
+</div>
+<p class="cs-section-body ln-lead ln-gap">Behind it: a product-to-creator fit check (audience, technical bar, demo angle for each product), tiered outreach, and draft reviews. Drafts that read like consumer ads went back for revision, and payment moved to after the final draft was approved.</p>
+
+    <div class="ln-posts" id="ln-posts"></div>
+
+    <h3 class="cs-section-title ln-sub" data-toc-sub="Actions launch">Actions MCP launch</h3>
+    <p class="cs-section-body ln-lead ">Launch posts for X and LinkedIn, follow-up messages to people who engaged with the waitlist post, and a launch video built from queries tested in the product. After launch, creator outreach moved from general "AI productivity" accounts to the five priority job groups, with a Korean creator guide for each.</p>
   </section>
 
-  <section class="cs-section" data-toc="Execution">
+  <section class="cs-section" data-toc="Scholar">
     <div class="cs-section-head">
-      <div class="cs-section-num">
-        <svg viewBox="0 0 20 20" fill="none"><path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-        Execution
-      </div>
+      <div class="cs-section-num">Scholar</div>
       <div>
-        <h2 class="cs-section-title">Running the influencer program end to end</h2>
-        <p class="cs-section-body">I sourced, negotiated, and briefed creators across LinkedIn, X, and Substack myself — owning the relationship from first outreach through payment on a managed monthly budget. Briefs and scripts translated the same three APIs (Search Agent, Actions/MCP, Model API) into demo posts a non-technical audience could follow, and creators delivered them across seven countries.</p>
-        <div class="cs-tag-row">
-          <span class="cs-tag filled">Search Agent API</span><span class="cs-tag filled">Actions (MCP)</span><span class="cs-tag filled">Model API</span>
-        </div>
-        <div class="cs-tag-row">
-          <span class="cs-tag">LinkedIn</span><span class="cs-tag">X</span><span class="cs-tag">Substack</span>
-        </div>
+        <h2 class="cs-section-title">Liner Scholar webinar</h2>
+        <p class="cs-section-body">A free 70-minute live session for Korean graduate students, where a Seoul National University PhD with 28 SCI papers showed how researchers can use AI well. The goal was to bring free Scholar users toward paid plans. Scope covered the early direction, the promotion plan and its execution, and attendee communication on the day.</p>
       </div>
     </div>
-    <div class="cs-grid-2" style="grid-template-columns: repeat(3, 1fr);">
-      <div class="ds-placeholder" style="aspect-ratio:4/5;">Image placeholder — creator demo post</div>
-      <div class="ds-placeholder" style="aspect-ratio:4/5;">Image placeholder — creator demo post</div>
-      <div class="ds-placeholder" style="aspect-ratio:4/5;">Image placeholder — creator demo post</div>
-    </div>
-    <div class="cs-callout">
-      <svg viewBox="0 0 20 20" fill="none"><path d="M7 15h6M8 17.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 2.5a5.5 5.5 0 00-3 10.1c.5.35.8.9.8 1.5v.4h4.4v-.4c0-.6.3-1.15.8-1.5A5.5 5.5 0 0010 2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      <span><b>Turning an inbound pitch into a proposal —</b> a sponsored-post pitch came in unprompted. Instead of taking it at face value, I used it as the starting point for an independent benchmark proposal comparing Liner against competing search APIs, giving the team a data-backed case rather than a one-off placement.</span>
-    </div>
-  </section>
 
-  <section class="cs-section" data-toc="Impact">
-    <div class="cs-section-head">
-      <div class="cs-section-num">
-        <svg viewBox="0 0 20 20" fill="none"><path d="M3 13l4.5-4.5L11 12l6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 6H17v3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Impact
-      </div>
-      <div>
-        <h2 class="cs-section-title">What shipped</h2>
-      </div>
+    <div class="ln-pair" data-reveal="pop">
+      <img src="liner/ads/web-banner.jpg" alt="Liner Scholar webinar banner" loading="lazy">
+      <img src="liner/ads/web-poster.jpg" alt="Liner Scholar webinar Instagram poster" loading="lazy">
     </div>
-    <div class="cs-outcomes">
-      <div><div class="cs-outcome-num">7</div><div class="cs-outcome-label">Markets</div><div class="cs-outcome-text">PMax expanded from the initial launch market into six more countries.</div></div>
-      <div><div class="cs-outcome-num">3</div><div class="cs-outcome-label">Product surfaces</div><div class="cs-outcome-text">Ad creative rebuilt separately for the core product, browser extension, and ChatGPT plugin.</div></div>
-      <div><div class="cs-outcome-num">1</div><div class="cs-outcome-label">Benchmark proposal</div><div class="cs-outcome-text">An inbound pitch turned into an independent competitive benchmark.</div></div>
+    <h3 class="cs-section-title ln-sub" data-toc-sub="Promotion">Promotion with no paid ads</h3>
+    <p class="cs-section-body ln-lead ">Every sign-up came from channels Liner already owned, or from online communities where Korean graduate students already spend time.</p>
+    <div class="ln-steps">
+      <div class="ln-step"><div class="ln-step-title">Product channels</div><p class="ln-step-text">In-product banner in Liner Scholar, plus email and KakaoTalk messages to Scholar users.</p></div>
+      <div class="ln-step"><div class="ln-step-title">Grad communities</div><p class="ln-step-text">Korean graduate student communities: 김박사넷, BRIC and KOSEN.</p></div>
+      <div class="ln-step"><div class="ln-step-title">Partners</div><p class="ln-step-text">Yonsei University student email, banner and board poster, the Liner contest site and its participants, and the speaker's own channels.</p></div>
+      <div class="ln-step"><div class="ln-step-title">Organic social</div><p class="ln-step-text">LinkedIn and Instagram posts, plus reminder messages on the day.</p></div>
     </div>
-    <p class="cs-section-body" style="margin-top:32px;">Add real metrics here once available — e.g. click-through / conversion lift by market, influencer program reach, or campaign performance vs. baseline.</p>
-  </section>
 
-  <section class="cs-section" data-toc="Reflection">
-    <div class="cs-section-head">
-      <div class="cs-section-num">
-        <svg viewBox="0 0 20 20" fill="none"><path d="M10 5.5c-1-1-2.8-1.5-4.5-1.5S2.3 4.5 2 4.7v10.3c1-.5 2.3-.8 3.5-.8s2.6.3 3.5.9m1-9.4c1-1 2.8-1.5 4.5-1.5s3.2.5 3.5.7v10.3c-1-.5-2.3-.8-3.5-.8s-2.6.3-3.5.9m0-9.4v9.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Reflection
-      </div>
-      <div>
-        <h2 class="cs-section-title">What I'd carry forward</h2>
-        <p class="cs-section-body" style="color:var(--gray-400); font-style:italic;">Placeholder — write in your own voice. E.g.: what surprised you about running paid + influencer + copy as one system rather than three separate jobs, what you'd test differently next time, or how this shaped what you want to do next in marketing.</p>
-      </div>
+    <h3 class="cs-section-title ln-sub" data-toc-sub="Results">Results</h3>
+    <div class="ln-stats " data-reveal="fade">
+      <div><div class="cs-outcome-num">₩0</div><div class="cs-outcome-label">Spent on promotion</div></div>
+      <div><div class="cs-outcome-num">654</div><div class="cs-outcome-label">Sign-ups</div></div>
+      <div><div class="cs-outcome-num">371</div><div class="cs-outcome-label">Live attendees (about 57%)</div></div>
+      <div><div class="cs-outcome-num">4.66/5</div><div class="cs-outcome-label">Average rating; 94.9% gave 4 or 5</div></div>
     </div>
+    <p class="cs-section-body ln-lead ln-gap">In the follow-up survey (79 responses), 50.6% had barely used Scholar but now wanted to try it, and 46.8% were existing users planning to apply what they learned. Many existing users only used Scholar like a chatbot, which led to a recommendation for separate beginner and advanced how-to content.</p>
   </section>
 
   <div class="cs-footer">
@@ -173,9 +758,102 @@
 </div>
 
   <script src="nav.js" defer></script>
+  <script src="lightbox.js" defer></script>
   <script src="ambient.js" defer></script>
   <script src="parallax.js" defer></script>
   <script src="reveal.js" defer></script>
   <script src="case-toc.js" defer></script>
+  <script>
+  // swipeable carousel ads: arrows move one slide, counter follows the scroll
+  document.querySelectorAll('.ln-slider').forEach(function (box) {
+    var track = box.querySelector('.ln-slider-track');
+    var slides = track.querySelectorAll('img');
+    var count = box.querySelector('.ln-slider-count');
+    var prev = box.querySelector('[data-dir="-1"]'), next = box.querySelector('[data-dir="1"]');
+    function step() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
+    function sync() {
+      var i = Math.round(track.scrollLeft / step());
+      count.textContent = Math.min(i + 1, slides.length) + ' / ' + slides.length;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    }
+    box.querySelectorAll('.ln-slider-btn').forEach(function (b) {
+      b.addEventListener('click', function () { track.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' }); });
+    });
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+
+  // carousel market tabs
+  document.querySelectorAll('.ln-car-tabs').forEach(function (box) {
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-tab]');
+      if (!b) return;
+      box.querySelectorAll('[data-tab]').forEach(function (t) { t.setAttribute('aria-selected', String(t === b)); });
+      box.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== b.dataset.tab; });
+    });
+  });
+
+  // Featured creator posts. Paste each post's public URL into `url` and it is
+  // embedded live from the platform (LinkedIn, X, TikTok or Instagram).
+  // Without a URL the card shows a short note instead.
+  var POSTS = [
+    { creator: 'Jose Siles',        meta: 'LinkedIn · Search API',   url: 'https://www.linkedin.com/posts/josesilesdata_i-analyzed-the-2026-data-engineering-job-share-7498331261749358592-HraU/' },
+    { creator: 'Sumanth P',         meta: 'X · Search API',          url: 'https://x.com/Sumanth_077/status/2094794132174909696' },
+    { creator: 'Sumanth P',         meta: 'LinkedIn · Search API',   url: 'https://www.linkedin.com/posts/sumanth077_a-research-agent-is-only-as-good-as-the-search-share-7500520989013823488-pKGy/' }
+  ];
+
+  (function () {
+    var box = document.getElementById('ln-posts');
+    var needsX = false;
+
+    function embed(url) {
+      var m;
+      if ((m = url.match(/urn:li:(activity|share|ugcPost):(\d+)/)) || (m = url.match(/linkedin\.com\/.*-(activity|share|ugcPost)-(\d{15,})/))) {
+        var urn = 'urn:li:' + m[1] + ':' + m[2];
+        return { cls: 'li', html: '<iframe src="https://www.linkedin.com/embed/feed/update/' + urn + '" height="620" title="LinkedIn post" loading="lazy" allowfullscreen></iframe>' };
+      }
+      if ((m = url.match(/(?:twitter|x)\.com\/[^/]+\/status\/(\d+)/))) {
+        needsX = true;
+        return { cls: 'x', html: '<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><a href="https://twitter.com/i/status/' + m[1] + '"></a></blockquote>' };
+      }
+      if ((m = url.match(/tiktok\.com\/.*\/video\/(\d+)/))) {
+        return { cls: 'tt', html: '<iframe src="https://www.tiktok.com/embed/v2/' + m[1] + '" height="740" title="TikTok video" loading="lazy" allow="encrypted-media; fullscreen"></iframe>' };
+      }
+      if ((m = url.match(/instagram\.com\/(?:p|reel)\/([\w-]+)/))) {
+        return { cls: 'ig', html: '<iframe src="https://www.instagram.com/p/' + m[1] + '/embed" height="680" title="Instagram post" loading="lazy"></iframe>' };
+      }
+      return null;
+    }
+
+    POSTS.forEach(function (p) {
+      var card = document.createElement('div');
+      card.className = 'ln-post';
+      var e = p.url ? embed(p.url) : null;
+      var meta = '<div class="ln-post-meta"><b></b><span></span></div>';
+      card.innerHTML = meta + (e ? '<div class="ln-embed ' + e.cls + '">' + e.html + '</div>'
+                                 : '<div class="ln-embed empty">Post embed goes here once its link is added.</div>');
+      card.querySelector('b').textContent = p.creator;
+      card.querySelector('span').textContent = p.meta;
+      if (p.url) {
+        var a = document.createElement('a');
+        a.className = 'open'; a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'Open original post ↗';
+        card.appendChild(a);
+      }
+      box.appendChild(card);
+    });
+
+    if (needsX) {
+      var s = document.createElement('script');
+      s.src = 'https://platform.twitter.com/widgets.js';
+      s.async = true;
+      document.body.appendChild(s);
+    }
+  })();
+  </script>
+  <script src="i18n-ko.js" defer></script>
+  <script src="i18n.js" defer></script>
 </body>
 </html>

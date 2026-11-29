@@ -72,3 +72,25 @@ body.overlay-nav .site-nav {
   .site-nav-link { font-size: 13px; }
   .site-nav-logo { font-size: 20px; }
 }
+
+/* English / Korean switch (i18n.js) */
+.site-nav-links { margin-left: auto; }
+.i18n-toggle {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 2px; margin-left: 20px;
+  padding: 3px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: transparent; cursor: pointer;
+  font-family: 'Albert Sans', ui-sans-serif, sans-serif; font-size: 12px; line-height: 1;
+}
+.i18n-toggle span { padding: 5px 8px; border-radius: 999px; color: #9A9A9A; transition: background 0.2s ease, color 0.2s ease; }
+.i18n-toggle span.on { background: rgba(255,255,255,0.14); color: #F5F3F0; }
+@media (max-width: 560px) {
+  .i18n-toggle { margin-left: 10px; font-size: 11px; }
+  .i18n-toggle span { padding: 4px 6px; }
+}
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
+/* mid widths: room for the language switch without clipping the links */
+@media (max-width: 760px) and (min-width: 561px) {
+  .site-nav { padding: 0 20px; }
+  .site-nav-links { gap: 18px; }
+  .site-nav-link { font-size: 14px; }
+  .i18n-toggle { margin-left: 14px; }
+}

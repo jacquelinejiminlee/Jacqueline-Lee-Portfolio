@@ -41,7 +41,7 @@
   .cs-note b { display: block; font-weight: 500; color: var(--ink-inverse); margin-bottom: 2px; }
 
   .tile { border-radius: 8px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-  .tile.grain::after, .grainy::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: 0.18; mix-blend-mode: screen; pointer-events: none; }
+  .grainy::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: 0.18; mix-blend-mode: screen; pointer-events: none; }
   .tile > * { position: relative; z-index: 1; }
   .t-light { background: var(--b-lightest); color: var(--key); }
   .t-dark  { background: var(--b-card); color: var(--b-darkest); }
@@ -52,18 +52,8 @@
   .cs-grid-2 figure { margin: 0; }
 
   /* hero visual */
-  .gssf-hero-media { background: linear-gradient(150deg, var(--navy) 0%, #2a2b44 55%, var(--navy-80) 100%); display: flex; align-items: center; justify-content: center; position: relative; }
+  .gssf-hero-media { aspect-ratio: 4 / 5; width: 100%; background: linear-gradient(150deg, var(--navy) 0%, #2a2b44 55%, var(--navy-80) 100%); display: flex; align-items: center; justify-content: center; position: relative; }
   .gssf-hero-media .lg { --s: 38%; width: 38%; height: auto; aspect-ratio: 1; color: var(--b-lightest); position: relative; z-index: 1; }
-
-  /* brand architecture */
-  .arch { padding: 36px; display: grid; gap: 28px; background: var(--b-lightest); border-radius: 8px; color: var(--b-darkest); }
-  .arch-parent { display: flex; align-items: center; gap: 16px; color: var(--navy); }
-  .arch-kids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: end; padding-top: 28px; border-top: 1px solid #ACACAC; }
-  .arch-kid { display: flex; flex-direction: column; gap: 12px; }
-  .arch-kid .lg { --s: 48px; }
-  .arch .tag { font-size: 14px; font-weight: 600; color: var(--b-darkest); }
-  .names { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .name { border-radius: 8px; padding: 22px 20px; background: var(--gssc-20); color: var(--gssc); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
 
   /* logo */
   .seal-card { aspect-ratio: 16 / 10; }
@@ -141,8 +131,6 @@
     .family-row > .cs-note { grid-column: 1 / -1; }
   }
   @media (max-width: 560px) {
-    .arch { padding: 24px; }
-    .arch-kid .lg { --s: 36px; }
     .family-row .tile { height: 92px; }
     .family-row .tile .lg { --s: 38px; }
     .strip { grid-template-columns: repeat(4, 1fr); grid-template-rows: 56px 40px; height: auto; }
@@ -202,8 +190,8 @@
 
 <section class="hero-atmosphere">
   <div class="mesh">
-    <div class="mesh-blob navy" style="width:40vw; height:40vw; top:-20%; left:-10%; opacity:0.4;"></div>
-    <div class="mesh-blob coolgray" style="width:26vw; height:26vw; bottom:-12%; right:4%; opacity:0.3;"></div>
+    <div class="mesh-blob navy" style="width:36vw; height:36vw; top:-16%; left:-8%; opacity:0.6;"></div>
+    <div class="mesh-blob coolgray" style="width:28vw; height:28vw; bottom:-12%; right:6%; opacity:0.35;"></div>
   </div>
   <div class="grain"></div>
   <div class="cs-wrap">
@@ -239,8 +227,8 @@
     <div class="cs-section-head">
       <div class="cs-section-num">Problem</div>
       <div>
-        <h2 class="cs-section-title">Everything looked like GSSC</h2>
-        <p class="cs-section-body">GSSF runs four programs, but GSSC, the competition, was the name people knew. Every program used its blue and logo, so Media and AI Labs looked like part of the competition instead of the foundation.</p>
+        <h2 class="cs-section-title">Establishing one brand across four programs</h2>
+        <p class="cs-section-body">GSSF runs four programs. The goal was to establish an overall brand image for the foundation and consolidate the structure of its programs, so each one is recognizable on its own and clearly part of GSSF.</p>
       </div>
     </div>
     <div class="cs-grid-2">
@@ -251,28 +239,16 @@
 
   <section class="cs-section" data-toc="Solution">
     <div class="cs-section-head">
-      <div class="cs-section-num">Brand foundations</div>
+      <div class="cs-section-num">Brand strategy</div>
       <div>
-        <h2 class="cs-section-title">Brand architecture</h2>
-        <p class="cs-section-body">Before designing anything, I set up how the four programs relate. GSSF is the nonprofit that runs everything, so it became the parent brand.</p>
+        <h2 class="cs-section-title">How each program fits under GSSF</h2>
+        <p class="cs-section-body">GSSF is the nonprofit behind all four programs, so it became the parent brand. Each program sits under it based on what it is.</p>
+        <p class="cs-section-body"><b>GSSC</b> is the competition and the name students already know, so it keeps its own name. <b>GSSF Media</b> and <b>GSSF AI Labs</b> are programs the foundation runs all year, not parts of the competition, so they carry the GSSF name and seal instead of borrowing GSSC's.</p>
       </div>
     </div>
-    <div class="cs-grid-2 brand" style="align-items:start;">
-      <div>
-        <div class="arch">
-          <div class="arch-parent"><svg class="lg lg-gssf" role="img" aria-label="GSSF"><use href="#logo-gssf"/></svg><span class="tag">GSSF</span></div>
-          <div class="arch-kids">
-            <div class="arch-kid" style="color:var(--gssc)"><svg class="lg lg-gssc" role="img" aria-label="GSSC"><use href="#logo-gssc"/></svg><span class="tag">GSSC</span></div>
-            <div class="arch-kid" style="color:var(--media)"><svg class="lg lg-media" role="img" aria-label="GSSF Media"><use href="#logo-media"/></svg><span class="tag">GSSF Media</span></div>
-            <div class="arch-kid" style="color:var(--labs)"><svg class="lg lg-labs" role="img" aria-label="GSSF AI Labs"><use href="#logo-labs"/></svg><span class="tag">GSSF AI Labs</span></div>
-          </div>
-        </div>
-        <p class="cs-note"><b>Media and AI Labs follow GSSF</b>They're foundation programs that run all year, not parts of the competition, so they use the GSSF seal and name.</p>
-      </div>
-      <div>
-        <div class="names"><div class="name">GSSC 2027</div><div class="name">GSSC x EWHA</div><div class="name">GSSC @ ALC</div><div class="name">GSSC x INDIA</div></div>
-        <p class="cs-note"><b>Naming system</b>GSSC keeps its own name since it's the event people know. "GSSC" alone means the Seoul Finals; "x" and "@" mark selections and host events.</p>
-      </div>
+    <div class="cs-grid-2">
+      <figure><img src="gssf/brand/page-07.jpg" alt="Brand architecture page: GSSF as the parent organization, with GSSC, GSSF Media and GSSF AI Labs under it" loading="lazy" /><figcaption class="cs-note"><b>Brand architecture</b>GSSF on top; the competition and the two foundation programs underneath.</figcaption></figure>
+      <figure><img src="gssf/brand/page-08.jpg" alt="Naming system page: GSSC 2027, GSSC x EWHA, GSSC @ ALC, GSSC x INDIA" loading="lazy" /><figcaption class="cs-note"><b>Naming system</b>"GSSC" alone means the Seoul Finals; "x" and "@" mark selections and host events. Every other program keeps the GSSF prefix.</figcaption></figure>
     </div>
   </section>
 
@@ -290,8 +266,8 @@
         <p class="cs-note"><b>GSSF seal</b>The square works like a seal: steady and official. Anything inside it belongs to GSSF.</p>
       </div>
       <div>
-        <div class="tile seal-card grain" style="background:var(--gssc);color:var(--b-lightest)"><svg class="lg lg-gssc" role="img" aria-label="GSSC monogram"><use href="#logo-gssc"/></svg></div>
-        <p class="cs-note"><b>GSSC monogram</b>It's the competition, not a foundation program, so I left it open. That also kept the monogram people already recognized.</p>
+        <div class="tile seal-card grainy" style="background:var(--gssc);color:var(--b-lightest)"><svg class="lg lg-gssc" role="img" aria-label="GSSC monogram"><use href="#logo-gssc"/></svg></div>
+        <p class="cs-note"><b>GSSC monogram</b>GSSC is the competition rather than a foundation program, so it stays open. This also keeps the monogram people already recognize.</p>
       </div>
     </div>
     <div class="family brand" data-reveal="fade">
@@ -341,11 +317,11 @@
       </div>
       <div class="fam" data-program="gssc">
         <div class="strip"><div style="background:var(--key)"><b>GSSC Blue</b><span>#242EC0</span></div><div style="background:var(--k80)">80</div><div style="background:var(--k60)">60</div><div class="lt" style="background:var(--k40)">40</div><div class="lt" style="background:var(--k20)">20</div></div>
-        <p class="cs-note"><b>Blue</b>GSSC's existing color. I kept it so students and schools still recognize it, but now only GSSC uses it.</p>
+        <p class="cs-note"><b>Blue</b>GSSC's existing color, kept so students and schools still recognize it. Now only GSSC uses it.</p>
       </div>
       <div class="fam" data-program="media">
         <div class="strip"><div style="background:var(--key)"><b>Media Purple</b><span>#7B3AC6</span></div><div style="background:var(--k80)">80</div><div style="background:var(--k60)">60</div><div class="lt" style="background:var(--k40)">40</div><div class="lt" style="background:var(--k20)">20</div></div>
-        <p class="cs-note"><b>Purple</b>More expressive, for a program built on storytelling. Far enough from blue that a video never reads as a GSSC post.</p>
+        <p class="cs-note"><b>Purple</b>More expressive, for a program built on storytelling, and clearly apart from GSSC blue.</p>
       </div>
       <div class="fam" data-program="labs">
         <div class="strip"><div class="lt" style="background:var(--key)"><b>AI Labs Teal</b><span>#39CABB</span></div><div class="lt" style="background:var(--k80)">80</div><div class="lt" style="background:var(--k60)">60</div><div class="lt" style="background:var(--k40)">40</div><div class="lt" style="background:var(--k20)">20</div></div>
@@ -353,14 +329,14 @@
       </div>
       <div class="fam">
         <div class="shades"><div style="background:#1C1C1C;color:var(--b-lightest)">Darkest</div><div style="background:#5A5A5A;color:var(--b-lightest)">80</div><div style="background:#838383;color:var(--b-lightest)">60</div><div style="background:#ACACAC">40</div><div style="background:#F1F1F1">Lightest</div></div>
-        <p class="cs-note"><b>Shades</b>The only colors every program can use. Darkest and Lightest replace pure black and white, which felt too harsh.</p>
+        <p class="cs-note"><b>Shades</b>The only colors every program can use. Darkest and Lightest replace pure black and white for a softer look.</p>
       </div>
     </div>
 
     <div class="reskin" id="reskin" data-program="gssc">
       <div>
         <h3 class="cs-section-title">Color usage</h3>
-        <p class="cs-section-body">If two program colors share a post, people can't tell whose it is. So each layout uses one family plus grays. Same post, four programs:</p>
+        <p class="cs-section-body">Each layout uses one color family plus grays, so every post clearly belongs to one program. Same post, four programs:</p>
         <div class="switch" role="group" aria-label="Program">
           <button type="button" data-set="gssf" aria-pressed="false">GSSF</button>
           <button type="button" data-set="gssc" aria-pressed="true">GSSC</button>
@@ -383,10 +359,10 @@
     </div>
 
     <div class="grid-4">
-      <div class="tile grad t grain" data-program="gssf"></div>
-      <div class="tile grad d grain" data-program="gssc"></div>
-      <div class="tile grad t grain" data-program="media"></div>
-      <div class="tile grad d grain" data-program="labs"></div>
+      <div class="tile grad t grainy" data-program="gssf"></div>
+      <div class="tile grad d grainy" data-program="gssc"></div>
+      <div class="tile grad t grainy" data-program="media"></div>
+      <div class="tile grad d grainy" data-program="labs"></div>
     </div>
     <p class="cs-note"><b>Gradients</b>Every gradient stays inside one family and carries a light grain, so it feels less flat and more like print.</p>
   </section>
@@ -439,7 +415,7 @@
     <p class="cs-note"><b>Program colors</b>Same component, every program's colors already set up. On teal it flips to Darkest.</p>
     <div class="cs-figure">
       <img src="gssf/guide/icons.jpg" alt="Icon library page" loading="lazy" />
-      <p class="cs-note"><b>Icons</b>One outlined set (coolicons) with the same line weight as the type, so icons and text feel like one piece.</p>
+      <p class="cs-note"><b>Icons</b>One outlined set (coolicons) with the same line weight as the type, so icons and text match.</p>
     </div>
   </section>
 
@@ -467,15 +443,16 @@
 
   <div class="cs-footer">
     <a href="projects.html" class="cs-footer-back">← Projects</a>
-    <a href="spendly.html" class="cs-footer-next">
+    <a href="ic.html" class="cs-footer-next">
       <span class="cs-footer-next-label">Next project</span>
-      <span class="cs-footer-next-title">Spendly →</span>
+      <span class="cs-footer-next-title">Im'peccable Chicken →</span>
     </a>
   </div>
 
 </div>
 
   <script src="nav.js" defer></script>
+  <script src="lightbox.js" defer></script>
   <script src="ambient.js" defer></script>
   <script src="parallax.js" defer></script>
   <script src="reveal.js" defer></script>
@@ -514,5 +491,7 @@
     g.addEventListener('pointermove', function (e) { if (down) g.scrollLeft = l0 - (e.clientX - x0); });
   })();
   </script>
+  <script src="i18n-ko.js" defer></script>
+  <script src="i18n.js" defer></script>
 </body>
 </html>

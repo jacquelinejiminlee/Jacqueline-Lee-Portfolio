@@ -8,41 +8,45 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  .about-hero {
-    padding: 180px 0 110px;
-    position: relative;
-  }
-  .about-hero .ds-headline { max-width: 16ch; margin-bottom: 40px; }
-  .about-index {
-    position: absolute;
-    left: 48px;
-    bottom: 40px;
-    font-size: 13px;
-    color: var(--gray-400);
-  }
+  .about-hero { padding: 180px 0 96px; position: relative; }
+  .about-hero .ds-headline { max-width: 18ch; margin-bottom: 24px; }
+  .about-hero .ds-body { max-width: 52ch; }
 
-  .about-copy { padding: 0 0 72px; }
-  .about-lede {
-    font-weight: 300;
-    font-size: 20px;
-    line-height: 1.7;
-    color: var(--ink-inverse-soft);
-    max-width: 60ch;
+  .about-block {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 48px;
+    padding: 56px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
   }
-  .about-lede + .about-lede { margin-top: 20px; }
-  .about-lede b { font-weight: 500; color: var(--ink-inverse); }
+  .about-label { font-size: 13px; color: var(--gray-400); padding-top: 4px; }
+  .about-text { font-weight: 300; font-size: 17px; line-height: 1.7; color: var(--ink-inverse-soft); max-width: 60ch; }
+  .about-text + .about-text { margin-top: 16px; }
+  .about-text b { font-weight: 500; color: var(--ink-inverse); }
 
-  .about-essentials {
-    margin: 0 0 140px;
-    padding: 48px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 56px;
-  }
+  .skill-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .skill-cols h3 { font-size: 15px; font-weight: 500; color: var(--ink-inverse); margin-bottom: 12px; }
+  .skill-cols li { list-style: none; font-size: 15px; font-weight: 300; color: var(--ink-inverse-soft); line-height: 1.9; }
 
-  @media (max-width: 700px) {
-    .about-index { display: none; }
+  .exp-row { display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .exp-row:first-child { padding-top: 0; }
+  .exp-row:last-child { border-bottom: none; }
+  .exp-org { font-size: 16px; font-weight: 500; color: var(--ink-inverse); }
+  .exp-note { font-size: 14px; font-weight: 300; color: var(--ink-inverse-soft); line-height: 1.55; margin-top: 4px; max-width: 46ch; }
+  .exp-role { font-size: 15px; font-weight: 300; color: var(--ink-inverse-soft); }
+  .exp-date { font-size: 14px; color: var(--gray-400); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  a.exp-org { text-decoration: none; transition: color 0.2s; }
+  a.exp-org:hover { color: var(--yellow-300); }
+
+  .about-contact { display: flex; flex-wrap: wrap; gap: 12px; }
+  .about-end { height: 140px; }
+
+  @media (max-width: 760px) {
+    .about-block { grid-template-columns: 1fr; gap: 16px; padding: 44px 0; }
+    .skill-cols { grid-template-columns: 1fr; gap: 24px; }
+    .exp-row { grid-template-columns: 1fr; gap: 4px; }
   }
+  .about-lead { font-size: clamp(26px, 3.4vw, 40px); font-weight: 400; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink-inverse); max-width: 26ch; margin-top: 16px; }
 </style>
   <link rel="stylesheet" href="nav.css">
 </head>
@@ -53,46 +57,108 @@
   <section class="about-hero hero-atmosphere">
     <div class="mesh">
       <div class="mesh-blob warmgray" style="width:48vw; height:48vw; top:-22%; left:-16%;"></div>
-      <div class="mesh-blob key" style="width:26vw; height:26vw; bottom:-10%; right:6%; opacity:0.22;"></div>
+      <div class="mesh-blob stone" style="width:26vw; height:26vw; bottom:-10%; right:6%; opacity:0.22;"></div>
     </div>
     <div class="grain"></div>
     <div class="ds-wrap">
       <div class="ds-eyebrow" data-reveal>About</div>
-      <h1 class="ds-headline" data-reveal>I ask "why?" before "how?"</h1>
+      <h1 class="about-lead" data-reveal>I research the product and its audience to set the strategy, then design and produce the work myself.</h1>
     </div>
-    <div class="about-index">Jacqueline Lee — Design</div>
   </section>
 
   <div class="ds-wrap">
 
-    <section class="about-copy">
-      <p class="about-lede" data-reveal>I'm a designer who tends to ask "why?" before "how?" I started in design because I loved solving problems creatively, but over time I realized I was often more curious about the decisions behind the design: who are we trying to reach, what problem are they actually facing, why is this the right message.</p>
-      <p class="about-lede" data-reveal>Working on marketing for AI products pushed that further — I'm most excited by identifying pain points, defining how a product solves them, and translating that value into messaging and creative that makes the solution immediately clear. Design is still core to how I think and communicate, but my interests are expanding upstream, toward <b>customer insight, positioning, messaging, and product marketing.</b></p>
-    </section>
-
-    <section class="about-essentials glass" data-reveal="fade">
-      <div class="ds-meta-col">
-        <div class="ds-meta-label">Education</div>
-        <div class="ds-meta-value">USC BFA Design + Marketing minor</div>
-        <div class="ds-meta-value" style="color: var(--ink-inverse-soft); font-size: 13px;">Expected May 2028</div>
-      </div>
-      <div class="ds-meta-col">
-        <div class="ds-meta-label">Roles</div>
-        <div class="ds-meta-value">Design Director, AMA USC</div>
-        <div class="ds-meta-value">Product Designer</div>
-      </div>
-      <div class="ds-meta-col">
-        <div class="ds-meta-label">Contact</div>
-        <div class="ds-meta-value"><a href="mailto:jlee0792@usc.edu" style="color:inherit; text-decoration:none; border-bottom:1px solid var(--ink-inverse-soft);">jlee0792@usc.edu</a></div>
+    <section class="about-block" data-reveal="fade">
+      <div class="about-label">Background</div>
+      <div>
+<p class="about-text">I&#39;m Jacqueline, a design student at USC with a minor in marketing. I grew up in Korea, the US and Singapore, and I&#39;m native in both Korean and English.</p>
+<p class="about-text">I started in design and became more interested in the decisions behind the work: who a product is for, what problem it solves, and which message fits. I enjoy understanding a product well enough to find its value for each audience, then turning that into a strategy and the creative itself.</p>
+<p class="about-text">At Liner, that meant defining target segments, running messaging experiments across 9 countries and producing the ads. At GSSF, it meant restructuring the brand first and then building its guidelines and website.</p>
       </div>
     </section>
 
+    <section class="about-block" data-reveal="fade">
+      <div class="about-label">Experience</div>
+      <div>
+        <div class="exp-row">
+          <div><a class="exp-org" href="liner.html">Liner</a><p class="exp-note">Messaging and creative experiments across 9 countries, segment strategy for Actions MCP, a developer creator program and the Liner Scholar webinar.</p></div>
+          <div class="exp-role">Marketing Intern</div>
+          <div class="exp-date">Jul 2026 – Nov 2026</div>
+        </div>
+        <div class="exp-row">
+          <div><a class="exp-org" href="gssf.html">Global Student Startup Foundation</a><p class="exp-note">Program structure and positioning, brand guidelines and the main GSSF website.</p></div>
+          <div class="exp-role">Brand Strategist &amp; Brand Designer</div>
+          <div class="exp-date">Jan 2026 – Oct 2026</div>
+        </div>
+        <div class="exp-row">
+          <div><div class="exp-org">Trojan Marketing Group</div><p class="exp-note">Creative direction for a campaign repositioning Melrose Trading Post as a community destination.</p></div>
+          <div class="exp-role">Designer, Melrose Trading Post</div>
+          <div class="exp-date">Aug 2025 – May 2026</div>
+        </div>
+        <div class="exp-row">
+          <div><a class="exp-org" href="ic.html">Im&#39;peccable Chicken (AMA USC)</a><p class="exp-note">Packaging redesign, Shark Tank pitch visuals ($200K investment) and post-episode content strategy.</p></div>
+          <div class="exp-role">Brand Designer &amp; Strategist</div>
+          <div class="exp-date">Jan 2025 – Dec 2025</div>
+        </div>
+        <div class="exp-row">
+          <div><div class="exp-org">Daylight Design Korea</div><p class="exp-note">User interviews and UI/UX design for the 우리동네GS app.</p></div>
+          <div class="exp-role">UI/UX Design Intern</div>
+          <div class="exp-date">May 2023 – Aug 2023</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-block" data-reveal="fade">
+      <div class="about-label">Skills</div>
+      <div class="skill-cols">
+        <div>
+          <h3>Strategy</h3>
+          <ul><li>Positioning &amp; messaging</li><li>Segmentation &amp; prioritization</li><li>Brand architecture</li><li>User &amp; market research</li></ul>
+        </div>
+        <div>
+          <h3>Execution</h3>
+          <ul><li>Ad creative, copy &amp; video</li><li>Brand identity &amp; guidelines</li><li>Creator programs</li><li>Localization</li></ul>
+        </div>
+        <div>
+          <h3>Tools</h3>
+          <ul><li>Figma (UI/UX, design systems, Figma Make), Photoshop, Illustrator, InDesign</li><li>Premiere Pro, CapCut, Higgsfield</li><li>Google Ads (PMax, App), Meta, TikTok &amp; Reddit Ads</li><li>Claude, Claude Code, Notion, Passionfroot</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-block" data-reveal="fade">
+      <div class="about-label">Education</div>
+      <div>
+        <p class="about-text"><b>University of Southern California</b><br>BFA Design, Minor in Marketing · Expected May 2028<br>Undergraduate Research Associates Program Scholarship, Fall 2025</p>
+        <p class="about-text"><b>Seoul International School</b><br>Graduated May 2024</p>
+      </div>
+    </section>
+
+    <section class="about-block" data-reveal="fade">
+      <div class="about-label">Languages</div>
+      <div>
+        <p class="about-text">Korean and English (native), Chinese (conversational)</p>
+      </div>
+    </section>
+
+    <section class="about-block" data-reveal="fade">
+      <div class="about-label">Contact</div>
+      <div class="about-contact">
+        <a class="btn btn-ghost" href="mailto:jlee0792@usc.edu">jlee0792@usc.edu</a>
+        <a class="btn btn-ghost" href="projects.html">See projects</a>
+      </div>
+    </section>
+
+    <div class="about-end"></div>
   </div>
 </div>
 
   <script src="nav.js" defer></script>
+  <script src="lightbox.js" defer></script>
   <script src="ambient.js" defer></script>
   <script src="parallax.js" defer></script>
   <script src="reveal.js" defer></script>
+  <script src="i18n-ko.js" defer></script>
+  <script src="i18n.js" defer></script>
 </body>
 </html>

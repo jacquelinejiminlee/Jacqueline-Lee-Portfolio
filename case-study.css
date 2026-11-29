@@ -168,13 +168,16 @@ body.has-cs-rail .cs-wrap { padding-left: 92px; }
 }
 .cs-meta-value { font-size: 15px; font-weight: 400; }
 
+/* Hero media keeps each image's own proportions (no cropping at any screen
+   size). Pages that put a built visual here instead of an image set their
+   own aspect-ratio. */
 .cs-hero-media {
-  aspect-ratio: 4/5;
   overflow: hidden;
   border-radius: 8px;
   background: var(--charcoal-700);
+  align-self: center;
 }
-.cs-hero-media img, .cs-hero-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cs-hero-media img, .cs-hero-media video { width: 100%; height: auto; display: block; }
 
 /* ---------- NUMBERED / WORKFLOW SECTIONS ---------- */
 .cs-section {
@@ -234,7 +237,7 @@ body.has-cs-rail .cs-wrap { padding-left: 92px; }
 }
 
 .cs-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
-.cs-grid-2 img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.cs-grid-2 img { width: 100%; height: auto; display: block; border-radius: 8px; }
 
 .cs-swatches { display: flex; align-items: center; gap: 14px; margin-top: 20px; flex-wrap: wrap; }
 .cs-swatch { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); }
@@ -293,10 +296,54 @@ body.has-cs-rail .cs-wrap { padding-left: 92px; }
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 860px) {
   .cs-hero { grid-template-columns: 1fr; gap: 40px; padding: 120px 0 60px; }
+  .cs-hero-media { max-width: 560px; }
   .cs-section-head { grid-template-columns: 1fr; gap: 12px; }
   .cs-meta { grid-template-columns: 1fr 1fr; }
   .cs-grid-2 { grid-template-columns: 1fr; }
   .cs-outcomes { grid-template-columns: 1fr; gap: 28px; }
   .cs-footer { flex-direction: column; align-items: flex-start; gap: 32px; padding: 80px 0 60px; }
   .cs-footer-next { text-align: left; }
+}
+
+/* ---------- DETAILED RAIL (pages with [data-toc-sub]) ---------- */
+.cs-rail-group { display: flex; flex-direction: column; }
+.cs-rail-subs { display: none; }
+.cs-toc-toggle, .cs-toc-sheet { display: none; }
+
+@media (min-width: 1360px) {
+  .cs-rail--detailed { gap: 14px; max-width: 190px; }
+  .cs-rail--detailed .cs-rail-label { max-width: 170px; opacity: 0.5; }
+  .cs-rail--detailed .cs-rail-item:hover .cs-rail-label,
+  .cs-rail--detailed .cs-rail-item.is-active .cs-rail-label { opacity: 1; }
+  .cs-rail--detailed .cs-rail-subs {
+    display: flex; flex-direction: column; gap: 2px;
+    margin: 8px 0 2px 12px; padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.12);
+    max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+  }
+  .cs-rail--detailed .is-open .cs-rail-subs { max-height: 400px; }
+  .cs-rail-sub {
+    background: none; border: 0; padding: 3px 0; cursor: pointer; text-align: left;
+    font: inherit; font-size: 12px; line-height: 1.4; color: var(--gray-400); white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+  .cs-rail-sub:hover, .cs-rail-sub.is-active { color: var(--ink-inverse); }
+}
+
+@media (max-width: 780px) {
+  .cs-toc-toggle {
+    display: block; position: fixed; right: 16px; bottom: 16px; z-index: 450;
+    font: inherit; font-size: 13px; color: var(--ink-inverse); background: rgba(30,30,30,0.92);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; padding: 10px 16px;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .cs-toc-sheet {
+    display: flex; flex-direction: column; position: fixed; left: 16px; right: 16px; bottom: 64px; z-index: 450;
+    max-height: 70vh; overflow-y: auto; padding: 14px 18px; border-radius: 12px;
+    background: rgba(24,24,24,0.97); border: 1px solid rgba(255,255,255,0.12);
+    opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .cs-toc-sheet.open { opacity: 1; transform: none; pointer-events: auto; }
+  .cs-toc-sheet button { background: none; border: 0; text-align: left; font: inherit; cursor: pointer; }
+  .cs-toc-sheet-sec { font-size: 14px; color: var(--ink-inverse); padding: 10px 0 4px; }
+  .cs-toc-sheet-sub { font-size: 13px; color: var(--ink-inverse-soft); padding: 5px 0 5px 22px; }
 }

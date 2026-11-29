@@ -29,36 +29,38 @@ body{background:var(--bg);font-family:'Inter',ui-monospace,monospace;}
 <div id="fog"></div>
 <div id="ring-hint">drag to rotate</div>
 <script>
+// Art only (drawings, paintings, sculpture, wearables) — design and
+// marketing work lives on the Projects page instead.
 const RING_DATA = [
   { img: "home/remote-01.jpg" },
   { img: "home/remote-02.jpg" },
   { img: "home/remote-03.png" },
   { img: "home/remote-04.avif" },
   { img: "home/remote-05.jpg" },
-  { img: "home/remote-06.png" },
   { img: "home/remote-07.jpg" },
   { img: "home/remote-08.jpg" },
-  { img: "home/remote-09.jpg" },
   { img: "home/remote-10.jpg" },
   { img: "home/remote-11.jpg" },
   { img: "home/remote-12.jpg" },
   { img: "home/remote-13.jpg" },
   { img: "home/remote-14.jpg" },
-  { img: "home/remote-15.jpg" },
   { img: "home/remote-16.jpg" },
   { img: "home/remote-17.jpg" },
-  { img: "home/remote-18.png" },
   { img: "home/remote-19.jpg" },
   { img: "home/remote-20.jpg" },
-  { img: "home/remote-21.jpg" },
   { img: "home/remote-22.jpg" },
-  { img: "home/remote-23.png" },
   { img: "home/remote-24.jpg" },
-  { img: "home/remote-25.jpg" },
   { img: "home/remote-26.jpg" },
-  { img: "home/remote-27.jpg" },
   { img: "home/remote-28.jpg" },
-  { img: "home/remote-29.jpg" },
+  { img: "artworks/patterns/knot-1.jpg" },
+  { img: "artworks/face-and-flowers/envy-face.jpg" },
+  { img: "artworks/patterns/knot-2.jpg" },
+  { img: "artworks/face-and-flowers/mystery-face.jpg" },
+  { img: "artworks/patterns/knot-3.jpg" },
+  { img: "artworks/face-and-flowers/obsession-face.jpg" },
+  { img: "artworks/patterns/knot-4.jpg" },
+  { img: "artworks/face-and-flowers/reconciliation-face.jpg" },
+  { img: "artworks/face-and-flowers/strength-face.jpg" },
 ];
 
 let rotY=0,tgtRotY=0,tiltX=-22,tgtTiltX=-22,tiltY=0,tgtTiltY=0,transY=0,tgtTransY=0;
@@ -136,5 +138,8 @@ buildRing();
 render();
 </script>
   <script src="nav.js" defer></script>
+  <script src="lightbox.js" defer></script>
+  <script src="i18n-ko.js" defer></script>
+  <script src="i18n.js" defer></script>
 </body>
 </html>

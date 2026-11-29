@@ -3,15 +3,15 @@
   // site reads as one calm, monochrome-leaning system rather than a
   // different saturated hue per page — each page keeps just one quiet key
   // accent for character. Case studies with their own real brand color
-  // (GSSF's blue, Spendly's acid/violet, IC's orange) keep that instead of
+  // (GSSF navy, Spendly acid/violet, Liner green, Im'peccable red) keep that instead of
   // the shared key accent, since that's the project's identity, not ours.
   var moods = {
-    about: ["warmgray", "stone", "key"],
-    projects: ["coolgray", "warmgray", "key"],
+    about: ["warmgray", "coolgray", "stone"],
+    projects: ["coolgray", "warmgray", "stone"],
     gssf: ["navy", "coolgray", "navy"],
     spendly: ["acid", "violet", "warmgray"],
-    ic: ["orange", "warmgray", "coolgray"],
-    liner: ["warmgray", "key", "stone"]
+    ic: ["crimson", "warmgray", "coolgray"],
+    liner: ["green", "coolgray", "warmgray"]
   };
 
   function init() {
