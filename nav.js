@@ -1,5 +1,5 @@
 (function () {
-  var path = window.location.pathname.replace(/^\//, "").replace(/\.html$/, "") || "index";
+  var path = window.location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
   var current = path === "index" ? "home" : path;
 
   // sub-pages of a section highlight their parent nav item
