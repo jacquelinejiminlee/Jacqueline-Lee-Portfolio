@@ -10,7 +10,7 @@
   [`Logo`, `로고`], [`Color`, `컬러`], [`Typography`, `타이포그래피`], [`Components`, `컴포넌트`], [`Applications`, `적용`],
   [`GSSF →`, `GSSF →`], [`Liner →`, `Liner →`], [`Spendly →`, `Spendly →`], [`Im'peccable Chicken →`, `Im'peccable Chicken →`],
   [`drag to rotate`, `드래그해서 돌려 보기`],
-  [`Portfolio`, `포트폴리오`],
+  [`Jacqueline Lee`, `이지민`],
 
   // about
   [`About — Jacqueline Lee`, `소개 — 이지민`],
