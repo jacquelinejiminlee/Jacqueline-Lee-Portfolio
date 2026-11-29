@@ -531,3 +531,11 @@ body.has-ambient .ds-dark-page {
    aspect ratio alone size those placeholders, and let grid cells shrink. */
 .ds-placeholder[style*="aspect-ratio"] { min-height: 0; }
 .cs-grid-2 > * { min-width: 0; }
+
+/* Hero glow and grain fade out toward the bottom, so the hero blends into the
+   page instead of ending in a hard line (projects, about and case studies). */
+.hero-atmosphere > .mesh,
+.hero-atmosphere > .grain {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}
