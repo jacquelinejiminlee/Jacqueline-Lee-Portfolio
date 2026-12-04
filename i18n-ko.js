@@ -85,6 +85,8 @@
   [`A redesign of the poster for <i>The Silenced</i> (경성학교: 사라진 소녀들), a 2015 Korean mystery film set at a girls' boarding school in 1938.`, `1938년 여학교를 배경으로 한 2015년 미스터리 영화 「경성학교: 사라진 소녀들」의 포스터를 다시 디자인했습니다.`],
   [`Made with Higgsfield and Figma.`, `Higgsfield와 Figma로 작업했습니다.`],
   [`Original`, `원본`], [`Original theatrical posters, 2015.`, `2015년 개봉 당시 포스터.`], [`Redesign`, `리디자인`], [`Mockups`, `목업`],
+  [`Graphic design`, `그래픽 디자인`], [`Sculpture`, `조형·조소`], [`Drawing`, `드로잉·회화`], [`Video`, `영상`],
+  [`Sculpture and 3D`, `조형·조소`], [`Drawing and painting`, `드로잉·회화`], [`Patterns and posters`, `패턴과 포스터`],
   [`Drawing, painting, sculpture and pattern`, `드로잉, 페인팅, 조소, 패턴`],
   [`Moving image`, `영상`],
   [`Reboot`, `Reboot`], [`Normality of Human Feelings`, `Normality of Human Feelings`], [`Ephemeral Currents`, `Ephemeral Currents`],
