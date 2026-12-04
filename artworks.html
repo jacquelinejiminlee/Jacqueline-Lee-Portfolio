@@ -36,11 +36,16 @@
   .cw-jump a:hover, .cw-jump a.is-active { background: rgba(255,255,255,0.12); color: var(--ink-inverse); }
 
   /* categories: Graphic design / Sculpture / Drawing / Video */
-  .cw-cat { padding-top: clamp(88px, 14vh, 150px); scroll-margin-top: 110px; }
+  .cw-cat { padding-top: clamp(88px, 14vh, 150px); scroll-margin-top: 24px; }
   .cw-cat-title { font-size: clamp(28px, 3.2vw, 40px); font-weight: 400; letter-spacing: -0.02em; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.12); }
   .cw-cat > .cw-section:first-of-type { padding-top: clamp(48px, 8vh, 80px); }
   .cw-cat > .cw-spread, .cw-cat > .cw-videos { margin-top: clamp(40px, 6vh, 64px); }
-  .cw-item .cw-cap { margin-top: 8px; }
+  .cw-item .cw-cap { margin-top: 10px; color: var(--ink-inverse-soft); }
+  .cw-cat-title a { color: inherit; text-decoration: none; }
+  .cw-cat-title a:hover::after { content: " #"; color: var(--gray-400); }
+  .cw-mat { font-size: 12px; line-height: 1.5; color: var(--gray-400); margin-top: 2px; }
+  .cw-set { display: flex; gap: 8px; align-items: flex-start; }
+  .cw-set img { min-width: 0; }
 
   /* sections */
   .cw-section { padding: clamp(72px, 12vh, 128px) 0 0; scroll-margin-top: 110px; }
@@ -125,7 +130,7 @@
 
   <!-- GRAPHIC DESIGN -->
   <div class="cw-cat" id="graphic">
-  <h2 class="cw-cat-title" data-reveal="fade">Graphic design</h2>
+  <h2 class="cw-cat-title" data-reveal="fade"><a href="#graphic">Graphic design</a></h2>
 
   <!-- FACE AND FLOWERS -->
   <section class="cw-section" id="face-and-flowers">
@@ -213,19 +218,19 @@
 
   <!-- SCULPTURE -->
   <div class="cw-cat" id="sculpture">
-    <h2 class="cw-cat-title" data-reveal="fade">Sculpture and 3D</h2>
+    <h2 class="cw-cat-title" data-reveal="fade"><a href="#sculpture">Sculpture and 3D</a></h2>
     <div class="cw-spread" id="cw-sculpture"></div>
   </div>
 
   <!-- DRAWING -->
   <div class="cw-cat" id="drawing">
-    <h2 class="cw-cat-title" data-reveal="fade">Drawing and painting</h2>
+    <h2 class="cw-cat-title" data-reveal="fade"><a href="#drawing">Drawing and painting</a></h2>
     <div class="cw-spread" id="cw-drawing"></div>
   </div>
 
   <!-- VIDEO -->
   <div class="cw-cat" id="video">
-    <h2 class="cw-cat-title" data-reveal="fade">Video</h2>
+    <h2 class="cw-cat-title" data-reveal="fade"><a href="#video">Video</a></h2>
     <div class="cw-videos">
       <figure data-reveal="pop">
         <video controls playsinline preload="none" poster="videos/reboot.jpg" src="videos/reboot.mp4"></video>
@@ -267,20 +272,18 @@
     { img: 'artworks/remote-03.png',       c: 4, w: 4, mt: '20px' }
   ];
   var SCULPTURE = [
-    { img: 'artworks/sculpture/set-design.jpg', c: 1, w: 7, mt: '0px', t: 'Set design' },
-    { img: 'artworks/sculpture/flower.jpg', c: 9, w: 4, mt: '80px', t: 'Flower' },
-    { img: 'artworks/sculpture/body.jpg', c: 2, w: 5, mt: '-10px', t: 'Body' },
-    { img: 'artworks/sculpture/untitled-1.jpg', c: 8, w: 3, mt: '60px' },
-    { img: 'artworks/sculpture/skeleton.jpg', c: 1, w: 6, mt: '40px', t: 'Skeleton' },
-    { img: 'artworks/sculpture/untitled-2.jpg', c: 9, w: 3, mt: '-40px' },
-    { img: 'artworks/sculpture/illusion-of-beauty.jpg', c: 3, w: 4, mt: '40px', t: 'Illusion of Beauty' },
-    { img: 'artworks/sculpture/illusion-of-vulnerability.jpg', c: 8, w: 5, mt: '100px', t: 'Illusion of Vulnerability' },
-    { img: 'artworks/sculpture/untitled-3.jpg', c: 1, w: 5, mt: '20px' },
-    { img: 'artworks/sculpture/meteorite.jpg', c: 7, w: 4, mt: '-30px', t: 'Meteorite' },
-    { img: 'artworks/sculpture/room-of-anxiety.jpg', c: 2, w: 4, mt: '60px', t: 'Room of Anxiety' },
-    { img: 'artworks/sculpture/flower-dress.jpg', c: 7, w: 6, mt: '20px', t: 'Flower Dress' },
-    { img: 'artworks/sculpture/transparency.jpg', c: 1, w: 5, mt: '40px', t: 'Transparency' },
-    { img: 'artworks/sculpture/together.jpg', c: 7, w: 5, mt: '100px', t: 'Together' }
+    { img: 'artworks/sculpture/set-design.jpg', c: 1, w: 7, mt: '0px', t: 'Set design', m: 'Real flowers, fake moss, wire, styrofoam' },
+    { img: 'artworks/sculpture/body.jpg', c: 9, w: 4, mt: '80px', t: 'Body', m: 'Scrap cardboard' },
+    { imgs: ['artworks/sculpture/flower.jpg', 'artworks/sculpture/untitled-1.jpg', 'artworks/sculpture/untitled-2.jpg'], r: [1.036, 0.808, 0.807], c: 2, w: 10, mt: '40px', t: 'Flower', m: 'Real flowers, styrofoam, hand molding, feathers' },
+    { img: 'artworks/sculpture/skeleton.jpg', c: 1, w: 6, mt: '40px', t: 'Skeleton', m: 'Aluminum, canvas, spray paint, charcoal' },
+    { img: 'artworks/sculpture/illusion-of-beauty.jpg', c: 8, w: 4, mt: '100px', t: 'Illusion of Beauty', m: 'Styrofoam, ceramic finger molding, air-dry clay, hair' },
+    { img: 'artworks/sculpture/illusion-of-vulnerability.jpg', c: 2, w: 5, mt: '20px', t: 'Illusion of Vulnerability', m: 'Ceramic fiber face molding, watercolor, aluminum, beads' },
+    { img: 'artworks/sculpture/untitled-3.jpg', c: 8, w: 5, mt: '-20px', t: 'Untitled', m: 'Wire, masking tape, spray paint, beads' },
+    { img: 'artworks/sculpture/meteorite.jpg', c: 1, w: 4, mt: '40px', t: 'Meteorite', m: 'Egg cartons, urethane foam, spray paint, hair' },
+    { img: 'artworks/sculpture/room-of-anxiety.jpg', c: 6, w: 4, mt: '100px', t: 'Room of Anxiety', m: 'Styrofoam blocks, fake flowers, fake fur, chicken wire' },
+    { img: 'artworks/sculpture/flower-dress.jpg', c: 1, w: 6, mt: '40px', t: 'Flower Dress', m: 'Fake and real flowers, O-rings' },
+    { img: 'artworks/sculpture/transparency.jpg', c: 8, w: 5, mt: '100px', t: 'Transparency', m: 'Mixed media' },
+    { img: 'artworks/sculpture/together.jpg', c: 3, w: 5, mt: '20px', t: 'Together', m: 'Ceramic hand molding, paint' }
   ];
   var DRAWING = [
     { img: 'artworks/drawing/sketch.jpg', c: 1, w: 6, mt: '0px' },
@@ -317,16 +320,29 @@
         el.style.setProperty('--w', w.w);
         el.style.setProperty('--mt', w.mt);
         el.setAttribute('data-reveal', 'pop');
-        var img = document.createElement('img');
-        img.loading = 'lazy';
-        img.src = w.img;
-        img.alt = w.t || alt;
-        el.appendChild(img);
+        // one image, or a set of views of the same piece shown side by side at equal height
+        var srcs = w.imgs || [w.img];
+        var holder = el;
+        if (w.imgs) { holder = document.createElement('div'); holder.className = 'cw-set'; el.appendChild(holder); }
+        srcs.forEach(function (src, i) {
+          var img = document.createElement('img');
+          img.loading = 'lazy';
+          img.src = src;
+          img.alt = (w.t || alt) + (i ? ', detail' : '');
+          if (w.r) img.style.flex = w.r[i] + ' 1 0';
+          holder.appendChild(img);
+        });
         if (w.t) {
           var cap = document.createElement('figcaption');
           cap.className = 'cw-cap';
           cap.textContent = w.t;
           el.appendChild(cap);
+        }
+        if (w.m) {
+          var mat = document.createElement('p');
+          mat.className = 'cw-mat';
+          mat.textContent = w.m;
+          el.appendChild(mat);
         }
         box.appendChild(el);
       });
@@ -334,6 +350,33 @@
     spread('cw-graphic', GRAPHIC, 'Graphic work');
     spread('cw-sculpture', SCULPTURE, 'Sculpture');
     spread('cw-drawing', DRAWING, 'Drawing');
+
+    // Direct links (artworks.html#sculpture, #drawing, #video, #the-silenced ...):
+    // the galleries are built here and images above the target are still loading,
+    // so keep re-aligning to the target until the page settles or the user scrolls.
+    function goToHash() {
+      var id = decodeURIComponent(location.hash.slice(1));
+      var target = id && document.getElementById(id);
+      if (!target) return;
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var stop = false;
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+        window.addEventListener(ev, function () { stop = true; }, { once: true, passive: true });
+      });
+      function align() { if (!stop) target.scrollIntoView({ block: 'start' }); }
+      align();
+      // images above the target change the layout as they load
+      Array.prototype.forEach.call(document.images, function (img) {
+        if (target.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_PRECEDING) {
+          img.loading = 'eager';
+          if (!img.complete) img.addEventListener('load', align, { once: true });
+        }
+      });
+      window.addEventListener('load', align, { once: true });
+      [300, 800, 1600, 3000].forEach(function (t) { setTimeout(align, t); });
+    }
+    goToHash();
+    window.addEventListener('hashchange', goToHash);
 
     // highlight the section link you're in
     var links = Array.prototype.slice.call(document.querySelectorAll('.cw-jump a'));
