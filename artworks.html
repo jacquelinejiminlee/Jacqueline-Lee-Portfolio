@@ -55,6 +55,13 @@
   .ff-book { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
   .ff-two img, .ff-mocks img, .ff-book img { width: 100%; height: auto; border-radius: 4px; }
 
+  /* Poster redesign */
+  .ps-orig { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 520px; }
+  .ps-full { display: grid; gap: clamp(20px, 3vw, 32px); }
+  .ps-mocks { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .ps-mocks .stack { display: grid; gap: 20px; }
+  .ps-orig img, .ps-full img, .ps-mocks img { width: 100%; height: auto; border-radius: 4px; }
+
   /* Gallery */
   .cw-spread { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-flow: row dense; column-gap: clamp(12px, 2vw, 28px); row-gap: clamp(28px, 5vw, 64px); }
   .cw-item { grid-column: var(--c) / span var(--w); margin-top: var(--mt, 0); }
@@ -84,7 +91,7 @@
     .cw-videos { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
-    .ff-two, .ff-mocks { grid-template-columns: 1fr; }
+    .ff-two, .ff-mocks, .ps-mocks { grid-template-columns: 1fr; }
     .ff-book { grid-template-columns: repeat(2, 1fr); }
     .cw-item:nth-of-type(3n+1) { grid-column: 1 / span 5; }
     .cw-item:nth-of-type(3n+2) { grid-column: 2 / span 5; }
@@ -104,6 +111,7 @@
 
   <nav class="cw-jump" aria-label="Sections">
     <a href="#face-and-flowers">Face and Flowers</a>
+    <a href="#the-silenced">The Silenced</a>
     <a href="#gallery">Gallery</a>
     <a href="#video">Video works</a>
   </nav>
@@ -145,6 +153,41 @@
       <figure data-reveal="pop"><img src="artworks/face-and-flowers/process-12.jpg" alt="Process book raw images page" loading="lazy"></figure>
       <figure data-reveal="pop"><img src="artworks/face-and-flowers/process-13.jpg" alt="Process book raw images page" loading="lazy"></figure>
       <figure data-reveal="pop"><img src="artworks/face-and-flowers/process-15.jpg" alt="Process book reflection page" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- POSTER REDESIGN: THE SILENCED -->
+  <section class="cw-section" id="the-silenced">
+    <div class="cw-section-head" data-reveal="fade">
+      <div class="cw-label">The Silenced<br>Poster redesign</div>
+      <div>
+        <h2 class="cw-title">A new poster for The Silenced (2015)</h2>
+        <p class="cw-body">A redesign of the poster for <i>The Silenced</i> (경성학교: 사라진 소녀들), a 2015 Korean mystery film set at a girls' boarding school in 1938. The original posters show the students lined up in a corridor. The redesign keeps the film's tagline and focuses on a single figure, with orchids growing through the body and the title written vertically in script.</p>
+        <p class="cw-body">Made with Higgsfield and Figma.</p>
+      </div>
+    </div>
+
+    <h3 class="cw-sub" data-reveal="fade">Original</h3>
+    <div class="ps-orig">
+      <figure data-reveal="pop"><img src="artworks/the-silenced/original-1.webp" alt="Original 2015 poster for The Silenced: students lined up in a corridor" loading="lazy"></figure>
+      <figure data-reveal="pop"><img src="artworks/the-silenced/original-2.webp" alt="Original 2015 poster for The Silenced: teacher and student in a corridor" loading="lazy"></figure>
+    </div>
+    <p class="cw-cap">Original theatrical posters, 2015.</p>
+
+    <h3 class="cw-sub" data-reveal="fade">Redesign</h3>
+    <div class="ps-full">
+      <figure data-reveal="pop"><img src="artworks/the-silenced/posters-red.webp" alt="Redesigned The Silenced posters, upright and inverted versions" loading="lazy"></figure>
+      <figure data-reveal="pop"><img src="artworks/the-silenced/posters-pink.webp" alt="Redesigned The Silenced posters, blurred and negative versions" loading="lazy"></figure>
+      <figure data-reveal="pop"><img src="artworks/the-silenced/posters-green.webp" alt="Redesigned The Silenced posters in red and cream" loading="lazy"></figure>
+    </div>
+
+    <h3 class="cw-sub" data-reveal="fade">Mockups</h3>
+    <div class="ps-mocks">
+      <figure data-reveal="pop"><img src="artworks/the-silenced/mock-wall.webp" alt="Redesigned poster taped to a concrete wall" loading="lazy"></figure>
+      <div class="stack">
+        <figure data-reveal="pop"><img src="artworks/the-silenced/mock-stack.webp" alt="Printed posters stacked on stone" loading="lazy"></figure>
+        <figure data-reveal="pop"><img src="artworks/the-silenced/mock-book.webp" alt="Poster designs applied to a book cover and spread" loading="lazy"></figure>
+      </div>
     </div>
   </section>
 
