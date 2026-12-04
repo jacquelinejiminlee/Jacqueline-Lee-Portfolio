@@ -82,7 +82,7 @@
   [`Magazine`, `매거진`], [`Process book`, `프로세스 북`],
   [`The Silenced`, `경성학교`], [`The Silenced<br>Poster redesign`, `경성학교<br>포스터 리디자인`],
   [`A new poster for The Silenced (2015)`, `영화 「경성학교」(2015) 포스터 리디자인`],
-  [`A redesign of the poster for <i>The Silenced</i> (경성학교: 사라진 소녀들), a 2015 Korean mystery film set at a girls' boarding school in 1938. The original posters show the students lined up in a corridor. The redesign keeps the film's tagline and focuses on a single figure, with orchids growing through the body and the title written vertically in script.`, `1938년 여학교를 배경으로 한 2015년 미스터리 영화 「경성학교: 사라진 소녀들」의 포스터를 다시 디자인했습니다. 원래 포스터는 복도에 줄지어 선 학생들을 보여 줍니다. 리디자인은 영화의 카피를 그대로 두고, 몸을 뚫고 자라나는 난초와 세로로 쓴 손글씨 제목으로 한 인물에 집중했습니다.`],
+  [`A redesign of the poster for <i>The Silenced</i> (경성학교: 사라진 소녀들), a 2015 Korean mystery film set at a girls' boarding school in 1938.`, `1938년 여학교를 배경으로 한 2015년 미스터리 영화 「경성학교: 사라진 소녀들」의 포스터를 다시 디자인했습니다.`],
   [`Made with Higgsfield and Figma.`, `Higgsfield와 Figma로 작업했습니다.`],
   [`Original`, `원본`], [`Original theatrical posters, 2015.`, `2015년 개봉 당시 포스터.`], [`Redesign`, `리디자인`], [`Mockups`, `목업`],
   [`Drawing, painting, sculpture and pattern`, `드로잉, 페인팅, 조소, 패턴`],
